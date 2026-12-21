@@ -882,6 +882,94 @@
         font-size: 13px;
         padding: 16px 8px;
     }
+    .staff-cloud-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 12px;
+        margin-bottom: 12px;
+        background-color: #25201c;
+        border: 1.5px solid rgba(255, 255, 255, 0.22);
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+    }
+    .cloud-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #b5a495;
+    }
+    .cloud-pill.online {
+        background: rgba(74, 150, 84, 0.25);
+        color: #a8e6b0;
+        border: 1px solid rgba(143, 209, 148, 0.45);
+    }
+    .cloud-pill.offline {
+        background: rgba(217, 119, 119, 0.2);
+        color: #e8a5a5;
+        border: 1px solid rgba(217, 119, 119, 0.4);
+    }
+    .staff-admin-box {
+        background-color: var(--accent-bg);
+        border: 2px solid rgba(224, 201, 166, 0.45);
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 14px;
+    }
+    .staff-admin-hint {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--champagne);
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+    }
+    .staff-admin-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+    .staff-admin-row input {
+        height: 42px;
+        padding: 6px 10px;
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+    .staff-admin-active {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        color: #a8e6b0;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+    }
+    .staff-lock-btn {
+        background-color: #25201c;
+        color: var(--champagne);
+        border: 1.5px solid var(--champagne);
+        border-radius: 6px;
+        padding: 7px 12px;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        font-family: inherit;
+    }
+    .staff-lock-btn:active { transform: scale(0.95); }
 
     .layer-top-bar {
         display: flex;
@@ -1414,7 +1502,14 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 8px;
         margin-bottom: 12px;
+    }
+    #layer-play .pa-board-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
     }
     #layer-play .pa-board-head h3 {
         margin: 0;
@@ -1423,6 +1518,30 @@
         letter-spacing: 1.5px;
         text-transform: uppercase;
         color: var(--champagne);
+    }
+    #layer-play .pa-board-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+    }
+    #layer-play .pa-board-del {
+        background: rgba(217, 119, 119, 0.16);
+        color: #e89b9b;
+        border: 1.5px solid rgba(217, 119, 119, 0.5);
+        border-radius: 6px;
+        padding: 4px 8px;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        font-family: inherit;
+        flex-shrink: 0;
+        touch-action: manipulation;
+    }
+    #layer-play .pa-board-del.armed {
+        background: #993f3f;
+        color: #ffffff;
+        border-color: #ffffff;
     }
     #layer-play .pa-board-tabs {
         display: flex;
@@ -1831,11 +1950,28 @@
         <div class="header-box">
             <h1>Darbinieki</h1>
         </div>
+        <div class="staff-cloud-bar">
+            <span class="cloud-pill" id="staff-cloud-status">⏳ SYNC...</span>
+            <button type="button" class="staff-icon-btn" id="btn-staff-refresh" aria-label="Refresh">🔄</button>
+        </div>
+        <div class="staff-admin-box" id="staff-admin-box">
+            <div id="staff-admin-locked">
+                <div class="staff-admin-hint">🔒 Tikai skatīšanai · Rediģēšanai ievadiet Admin PIN</div>
+                <div class="staff-admin-row">
+                    <input type="password" id="staff-pin-input" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="Admin PIN...">
+                    <button type="button" class="staff-add-btn" id="btn-staff-unlock">Atslēgt</button>
+                </div>
+            </div>
+            <div id="staff-admin-unlocked" class="staff-admin-active" style="display:none;">
+                <span>🔓 Admin režīms aktīvs</span>
+                <button type="button" class="staff-lock-btn" id="btn-staff-lock">🔒 Slēgt</button>
+            </div>
+        </div>
         <div class="staff-tabs">
             <button type="button" class="staff-tab-btn active" id="staff-tab-waiters">Viesmīļi</button>
             <button type="button" class="staff-tab-btn" id="staff-tab-assists">Palīgi</button>
         </div>
-        <div class="staff-add-box">
+        <div class="staff-add-box" id="staff-add-box" style="display:none;">
             <div class="staff-add-row">
                 <input type="text" id="staff-new-name" maxlength="32" placeholder="Jauns darbinieks...">
                 <input type="number" id="staff-new-coeff" class="staff-add-coeff" min="0.1" max="5" step="0.1" value="0.5" placeholder="0.5" style="display:none;">
@@ -1843,7 +1979,7 @@
             <button type="button" class="staff-add-btn" id="btn-staff-add">+ Pievienot</button>
         </div>
         <div class="staff-list" id="staff-list-container"></div>
-        <button type="button" class="reset-btn-large" id="btn-staff-reset">Atjaunot sākotnējo sarakstu</button>
+        <button type="button" class="reset-btn-large" id="btn-staff-reset" style="display:none;">Atjaunot sākotnējo sarakstu</button>
     </div>
 </div>
 
@@ -2015,8 +2151,14 @@
         <div id="pa-board-modal" class="pa-board-modal">
             <div class="pa-board-box">
                 <div class="pa-board-head">
-                    <h3>🏆 Records</h3>
-                    <button type="button" class="back-btn" id="pa-board-close">CLOSE</button>
+                    <div class="pa-board-title-wrap">
+                        <h3>🏆 Records</h3>
+                        <span class="cloud-pill" id="pa-board-status">☁️</span>
+                    </div>
+                    <div class="pa-board-actions">
+                        <button type="button" class="back-btn" id="pa-board-refresh" aria-label="Refresh">🔄</button>
+                        <button type="button" class="back-btn" id="pa-board-close">CLOSE</button>
+                    </div>
                 </div>
                 <div class="pa-board-tabs">
                     <button type="button" class="pa-board-tab active" id="pa-tab-ranking">TOP PLAYERS</button>
@@ -2334,6 +2476,156 @@
     }
 
     loadStaffLists();
+
+    // --- ОБЛАЧНЫЙ СЛОЙ (SUPABASE REST API + RPC, БЕЗ ВНЕШНИХ ЗАВИСИМОСТЕЙ) ---
+    const CloudDB = (() => {
+        const URL = 'https://wiicjcqhdmueaotjrtcc.supabase.co';
+        const KEY = 'sb_publishable_gGHGnDspUinNh1C_f7fRsw_DJAl17Nt';
+        let adminPin = null;
+        let onlineState = 'idle';
+
+        function headers(extra = {}) {
+            const h = {
+                'apikey': KEY,
+                'Content-Type': 'application/json',
+                ...extra
+            };
+            if (KEY.startsWith('eyJ')) {
+                h['Authorization'] = 'Bearer ' + KEY;
+            }
+            return h;
+        }
+
+        async function request(path, options = {}) {
+            const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timer = controller ? setTimeout(() => controller.abort(), 8000) : null;
+            try {
+                const res = await fetch(URL + '/rest/v1/' + path, {
+                    method: options.method || 'GET',
+                    headers: headers(options.headers || {}),
+                    body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+                    cache: 'no-store',
+                    signal: controller ? controller.signal : undefined
+                });
+                const text = await res.text();
+                let data = null;
+                if (text) {
+                    try { data = JSON.parse(text); } catch (_) { data = text; }
+                }
+                if (!res.ok) {
+                    const msg = (data && (data.message || data.error_description || data.error)) || ('HTTP_' + res.status);
+                    const err = new Error(String(msg));
+                    err.status = res.status;
+                    err.code = data && data.code;
+                    throw err;
+                }
+                onlineState = 'online';
+                return data;
+            } catch (e) {
+                if (!e.status) onlineState = 'offline';
+                throw e;
+            } finally {
+                if (timer) clearTimeout(timer);
+            }
+        }
+
+        return {
+            getState() { return onlineState; },
+            isAdmin() { return typeof adminPin === 'string' && adminPin.length > 0; },
+            lockAdmin() { adminPin = null; },
+
+            async verifyPin(pin) {
+                const clean = String(pin ?? '').trim();
+                if (!clean) return false;
+                const ok = await request('rpc/admin_verify_pin', {
+                    method: 'POST',
+                    body: { p_pin: clean }
+                });
+                if (ok === true) {
+                    adminPin = clean;
+                    return true;
+                }
+                return false;
+            },
+
+            async fetchStaff() {
+                const rows = await request('staff_members?select=id,role,name,default_coeff,sort_order&order=sort_order.asc,created_at.asc');
+                if (!Array.isArray(rows)) return null;
+                const waiters = [];
+                const assists = [];
+                rows.forEach(r => {
+                    if (!r || !r.id || !r.name) return;
+                    if (r.role === 'waiter') {
+                        waiters.push({ id: String(r.id), name: String(r.name).trim() });
+                    } else if (r.role === 'assist') {
+                        const c = Number(r.default_coeff);
+                        assists.push({
+                            id: String(r.id),
+                            name: String(r.name).trim(),
+                            defaultCoeff: (isFinite(c) && c > 0) ? Math.round(c * 100) / 100 : 0.5
+                        });
+                    }
+                });
+                return { waiters, assists };
+            },
+
+            async upsertStaff({ id, role, name, defaultCoeff }) {
+                if (!adminPin) throw new Error('INVALID_PIN');
+                return request('rpc/admin_upsert_staff', {
+                    method: 'POST',
+                    body: {
+                        p_pin: adminPin,
+                        p_id: id,
+                        p_role: role,
+                        p_name: name,
+                        p_coeff: role === 'assist' ? defaultCoeff : 1.0
+                    }
+                });
+            },
+
+            async deleteStaff(id) {
+                if (!adminPin) throw new Error('INVALID_PIN');
+                return request('rpc/admin_delete_staff', {
+                    method: 'POST',
+                    body: { p_pin: adminPin, p_id: id }
+                });
+            },
+
+            async resetStaff() {
+                if (!adminPin) throw new Error('INVALID_PIN');
+                return request('rpc/admin_reset_staff', {
+                    method: 'POST',
+                    body: { p_pin: adminPin }
+                });
+            },
+
+            async fetchScores() {
+                const rows = await request('game_scores?select=id,player_name,score,dist,eggs,created_at&order=created_at.desc&limit=1000');
+                return Array.isArray(rows) ? rows : [];
+            },
+
+            async insertScore(run) {
+                return request('game_scores', {
+                    method: 'POST',
+                    headers: { 'Prefer': 'return=minimal' },
+                    body: {
+                        player_name: String(run.player_name || 'Guest').trim().slice(0, 32),
+                        score: Math.max(0, Math.min(50000, Math.round(Number(run.score) || 0))),
+                        dist: Math.max(0, Math.min(50000, Math.round(Number(run.dist) || 0))),
+                        eggs: Math.max(0, Math.min(5000, Math.round(Number(run.eggs) || 0)))
+                    }
+                });
+            },
+
+            async deletePlayerScores(playerName) {
+                if (!adminPin) throw new Error('INVALID_PIN');
+                return request('rpc/admin_delete_scores', {
+                    method: 'POST',
+                    body: { p_pin: adminPin, p_player_name: playerName }
+                });
+            }
+        };
+    })();
 
     function getDefaultAssistCoeff(nameId) {
         const found = ASSIST_NAMES_LIST.find(n => n.id === nameId);
@@ -3200,7 +3492,7 @@
             if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
             if (prev === 'work' && target !== 'work') disarmResetBtn();
             if (prev === 'staff' && target !== 'staff' && typeof StaffManager !== 'undefined') StaffManager.onLeave();
-            if (target === 'staff' && typeof StaffManager !== 'undefined') StaffManager.render();
+            if (target === 'staff' && typeof StaffManager !== 'undefined') StaffManager.onEnter();
 
             if (prev === 'play' && target !== 'play' && typeof this.hooks.onLeavePlay === 'function') {
                 this.hooks.onLeavePlay();
@@ -3350,12 +3642,22 @@
     document.getElementById('btn-work-back').addEventListener('click', () => { FX.tap(); AppLayers.back(); });
     document.getElementById('btn-play-back').addEventListener('click', () => { FX.tap(); AppLayers.back(); });
 
-    // --- КОНТРОЛЛЕР РЕДАКТОРА СОТРУДНИКОВ (DARBINIEKI) ---
+    // --- КОНТРОЛЛЕР РЕДАКТОРА СОТРУДНИКОВ (DARBINIEKI + SUPABASE + ADMIN PIN) ---
     const StaffManager = (() => {
-        let activeTab = 'waiters'; // 'waiters' | 'assists'
+        let activeTab = 'waiters';
         let editingId = null;
         let resetArmed = false;
         let resetTimer = null;
+        let busy = false;
+
+        const cloudStatusEl = document.getElementById('staff-cloud-status');
+        const refreshBtn = document.getElementById('btn-staff-refresh');
+        const adminLockedEl = document.getElementById('staff-admin-locked');
+        const adminUnlockedEl = document.getElementById('staff-admin-unlocked');
+        const pinInput = document.getElementById('staff-pin-input');
+        const unlockBtn = document.getElementById('btn-staff-unlock');
+        const lockBtn = document.getElementById('btn-staff-lock');
+        const addBoxEl = document.getElementById('staff-add-box');
 
         const tabWaitersBtn = document.getElementById('staff-tab-waiters');
         const tabAssistsBtn = document.getElementById('staff-tab-assists');
@@ -3365,6 +3667,26 @@
         const listEl = document.getElementById('staff-list-container');
         const resetBtn = document.getElementById('btn-staff-reset');
         const RESET_LABEL = 'Atjaunot sākotnējo sarakstu';
+
+        function setCloudBadge(mode, text) {
+            if (!cloudStatusEl) return;
+            cloudStatusEl.classList.remove('online', 'offline');
+            if (mode === 'online') cloudStatusEl.classList.add('online');
+            else if (mode === 'offline') cloudStatusEl.classList.add('offline');
+            cloudStatusEl.textContent = text;
+        }
+
+        function updateAdminUI() {
+            const unlocked = CloudDB.isAdmin();
+            adminLockedEl.style.display = unlocked ? 'none' : 'block';
+            adminUnlockedEl.style.display = unlocked ? 'flex' : 'none';
+            addBoxEl.style.display = unlocked ? 'flex' : 'none';
+            resetBtn.style.display = unlocked ? 'block' : 'none';
+            if (!unlocked) {
+                editingId = null;
+                disarmReset();
+            }
+        }
 
         function disarmReset() {
             resetArmed = false;
@@ -3396,6 +3718,91 @@
             hydrateDOMFromState();
         }
 
+        async function syncFromCloud(silent = false) {
+            setCloudBadge('syncing', '⏳ SINHRONIZĒ...');
+            try {
+                const remote = await CloudDB.fetchStaff();
+                if (remote) {
+                    NAMES_LIST = remote.waiters;
+                    ASSIST_NAMES_LIST = remote.assists;
+                    saveStaffLists();
+                    syncShiftAfterStaffChange();
+                    if (typeof PenisAdventureModule !== 'undefined' && PenisAdventureModule.refreshStaffNames) {
+                        PenisAdventureModule.refreshStaffNames();
+                    }
+                    setCloudBadge('online', '☁️ ONLINE · KOPĒJS SARAKSTS');
+                    render();
+                    if (!silent) showToast('Saraksts atjaunināts ✓');
+                }
+                return true;
+            } catch (e) {
+                setCloudBadge('offline', '📴 OFFLINE · LOKĀLAIS KEŠS');
+                if (!silent) {
+                    FX.error();
+                    showToast('Nav savienojuma ar serveri');
+                }
+                return false;
+            }
+        }
+
+        function handleCloudError(err) {
+            const msg = String((err && err.message) || '');
+            if (msg.includes('INVALID_PIN')) {
+                CloudDB.lockAdmin();
+                updateAdminUI();
+                render();
+                FX.error();
+                showToast('PIN vairs nav derīgs');
+            } else if (msg.includes('DUPLICATE_NAME')) {
+                FX.error();
+                showToast('Šāds vārds jau eksistē');
+            } else if (msg.includes('INVALID_NAME')) {
+                FX.error();
+                showToast('Nepareizs vārds');
+            } else if (msg.includes('INVALID_COEFF')) {
+                FX.error();
+                showToast('Koeficientam jābūt > 0');
+            } else {
+                setCloudBadge('offline', '📴 OFFLINE · LOKĀLAIS KEŠS');
+                FX.error();
+                showToast('Kļūda: pārbaudiet internetu');
+            }
+        }
+
+        async function tryUnlock() {
+            if (busy) return;
+            const pin = pinInput.value.trim();
+            if (!pin) {
+                FX.error();
+                showToast('Ievadiet Admin PIN');
+                return;
+            }
+            busy = true;
+            unlockBtn.disabled = true;
+            unlockBtn.textContent = '...';
+            try {
+                const ok = await CloudDB.verifyPin(pin);
+                if (ok) {
+                    pinInput.value = '';
+                    updateAdminUI();
+                    render();
+                    FX.success();
+                    showToast('Admin režīms atslēgts ✓');
+                } else {
+                    FX.error();
+                    showToast('Nepareizs PIN!');
+                    pinInput.select();
+                }
+            } catch (e) {
+                FX.error();
+                showToast('Nav savienojuma ar serveri');
+            } finally {
+                busy = false;
+                unlockBtn.disabled = false;
+                unlockBtn.textContent = 'Atslēgt';
+            }
+        }
+
         function setTab(tab) {
             activeTab = tab;
             editingId = null;
@@ -3408,6 +3815,8 @@
         }
 
         function render() {
+            updateAdminUI();
+            const unlocked = CloudDB.isAdmin();
             const arr = activeTab === 'waiters' ? NAMES_LIST : ASSIST_NAMES_LIST;
             if (arr.length === 0) {
                 listEl.innerHTML = '<div class="staff-empty">Saraksts ir tukšs</div>';
@@ -3415,7 +3824,7 @@
             }
             let html = '';
             arr.forEach((item, idx) => {
-                if (editingId === item.id) {
+                if (unlocked && editingId === item.id) {
                     const coeffInputHtml = activeTab === 'assists'
                         ? `<input type="number" class="staff-edit-coeff" id="staff-edit-coeff" min="0.1" max="5" step="0.1" value="${item.defaultCoeff}">`
                         : '';
@@ -3433,6 +3842,10 @@
                     const coeffBadge = activeTab === 'assists'
                         ? `<span class="staff-row-coeff-badge">×${item.defaultCoeff}</span>`
                         : '';
+                    const adminBtns = unlocked
+                        ? `<button type="button" class="staff-icon-btn" data-staff-action="edit" aria-label="Edit">✎</button>
+                           <button type="button" class="staff-icon-btn del" data-staff-action="delete" aria-label="Delete">🗑️</button>`
+                        : '';
                     html += `
                         <div class="staff-row" data-staff-id="${escapeHtml(item.id)}">
                             <span class="staff-row-num">#${idx + 1}</span>
@@ -3440,19 +3853,19 @@
                                 <span class="staff-row-name">${escapeHtml(item.name)}</span>
                                 ${coeffBadge}
                             </div>
-                            <button type="button" class="staff-icon-btn" data-staff-action="edit" aria-label="Edit">✎</button>
-                            <button type="button" class="staff-icon-btn del" data-staff-action="delete" aria-label="Delete">🗑️</button>
+                            ${adminBtns}
                         </div>`;
                 }
             });
             listEl.innerHTML = html;
-            if (editingId) {
+            if (unlocked && editingId) {
                 const inp = document.getElementById('staff-edit-name');
                 if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
             }
         }
 
-        function addItem() {
+        async function addItem() {
+            if (busy || !CloudDB.isAdmin()) return;
             const name = newNameInput.value.trim();
             if (!name) {
                 FX.error();
@@ -3465,24 +3878,34 @@
                 showToast('Šāds vārds jau eksistē');
                 return;
             }
-            const idPrefix = activeTab === 'waiters' ? 'u_c_' : 'a_c_';
+            const role = activeTab === 'waiters' ? 'waiter' : 'assist';
+            const idPrefix = role === 'waiter' ? 'u_c_' : 'a_c_';
             const newId = idPrefix + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
-            if (activeTab === 'waiters') {
-                NAMES_LIST.push({ id: newId, name });
-            } else {
-                let c = parseFloat(String(newCoeffInput.value || '0.5').replace(',', '.'));
-                if (isNaN(c) || c <= 0) c = 0.5;
-                ASSIST_NAMES_LIST.push({ id: newId, name, defaultCoeff: Math.round(c * 100) / 100 });
+            let coeff = 1.0;
+            if (role === 'assist') {
+                coeff = parseFloat(String(newCoeffInput.value || '0.5').replace(',', '.'));
+                if (isNaN(coeff) || coeff <= 0) coeff = 0.5;
+                coeff = Math.round(coeff * 100) / 100;
             }
-            newNameInput.value = '';
-            saveStaffLists();
-            syncShiftAfterStaffChange();
-            render();
-            FX.success();
-            showToast('Pievienots ✓');
+
+            busy = true;
+            addBtn.disabled = true;
+            try {
+                await CloudDB.upsertStaff({ id: newId, role, name, defaultCoeff: coeff });
+                newNameInput.value = '';
+                await syncFromCloud(true);
+                FX.success();
+                showToast('Pievienots visiem ✓');
+            } catch (e) {
+                handleCloudError(e);
+            } finally {
+                busy = false;
+                addBtn.disabled = false;
+            }
         }
 
-        function saveEdit(id) {
+        async function saveEdit(id) {
+            if (busy || !CloudDB.isAdmin()) return;
             const nameInp = document.getElementById('staff-edit-name');
             if (!nameInp) return;
             const newName = nameInp.value.trim();
@@ -3499,36 +3922,48 @@
             }
             const target = arr.find(x => x.id === id);
             if (!target) return;
-            target.name = newName;
-            if (activeTab === 'assists') {
+
+            const role = activeTab === 'waiters' ? 'waiter' : 'assist';
+            let coeff = 1.0;
+            if (role === 'assist') {
                 const coeffInp = document.getElementById('staff-edit-coeff');
-                let c = parseFloat(String((coeffInp && coeffInp.value) || target.defaultCoeff).replace(',', '.'));
-                if (isNaN(c) || c <= 0) c = 0.5;
-                target.defaultCoeff = Math.round(c * 100) / 100;
+                coeff = parseFloat(String((coeffInp && coeffInp.value) || target.defaultCoeff).replace(',', '.'));
+                if (isNaN(coeff) || coeff <= 0) coeff = 0.5;
+                coeff = Math.round(coeff * 100) / 100;
             }
-            editingId = null;
-            saveStaffLists();
-            syncShiftAfterStaffChange();
-            render();
-            FX.success();
-            showToast('Saglabāts ✓');
+
+            busy = true;
+            try {
+                await CloudDB.upsertStaff({ id, role, name: newName, defaultCoeff: coeff });
+                editingId = null;
+                await syncFromCloud(true);
+                FX.success();
+                showToast('Saglabāts visiem ✓');
+            } catch (e) {
+                handleCloudError(e);
+            } finally {
+                busy = false;
+            }
         }
 
-        function deleteItem(id) {
-            if (activeTab === 'waiters') {
-                NAMES_LIST = NAMES_LIST.filter(x => x.id !== id);
-            } else {
-                ASSIST_NAMES_LIST = ASSIST_NAMES_LIST.filter(x => x.id !== id);
+        async function deleteItem(id) {
+            if (busy || !CloudDB.isAdmin()) return;
+            busy = true;
+            try {
+                await CloudDB.deleteStaff(id);
+                if (editingId === id) editingId = null;
+                await syncFromCloud(true);
+                FX.tap();
+                showToast('Dzēsts visiem ✓');
+            } catch (e) {
+                handleCloudError(e);
+            } finally {
+                busy = false;
             }
-            if (editingId === id) editingId = null;
-            saveStaffLists();
-            syncShiftAfterStaffChange();
-            render();
-            FX.tap();
-            showToast('Dzēsts ✓');
         }
 
-        function handleReset() {
+        async function handleReset() {
+            if (busy || !CloudDB.isAdmin()) return;
             if (!resetArmed) {
                 resetArmed = true;
                 let sec = 3;
@@ -3545,14 +3980,29 @@
             }
             disarmReset();
             editingId = null;
-            localStorage.removeItem(STAFF_STORAGE_KEY);
-            NAMES_LIST = DEFAULT_NAMES_LIST.map(x => ({ ...x }));
-            ASSIST_NAMES_LIST = DEFAULT_ASSIST_NAMES_LIST.map(x => ({ ...x }));
-            syncShiftAfterStaffChange();
-            render();
-            FX.success();
-            showToast('Saraksts atjaunots ✓');
+            busy = true;
+            try {
+                await CloudDB.resetStaff();
+                await syncFromCloud(true);
+                FX.success();
+                showToast('Saraksts atjaunots visiem ✓');
+            } catch (e) {
+                handleCloudError(e);
+            } finally {
+                busy = false;
+            }
         }
+
+        refreshBtn.addEventListener('click', () => { FX.tap(); syncFromCloud(false); });
+        unlockBtn.addEventListener('click', tryUnlock);
+        pinInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryUnlock(); });
+        lockBtn.addEventListener('click', () => {
+            FX.tap();
+            CloudDB.lockAdmin();
+            updateAdminUI();
+            render();
+            showToast('Admin režīms slēgts 🔒');
+        });
 
         tabWaitersBtn.addEventListener('click', () => { FX.tap(); setTab('waiters'); });
         tabAssistsBtn.addEventListener('click', () => { FX.tap(); setTab('assists'); });
@@ -3561,6 +4011,7 @@
         resetBtn.addEventListener('click', handleReset);
 
         listEl.addEventListener('click', (e) => {
+            if (!CloudDB.isAdmin()) return;
             const btn = e.target.closest('[data-staff-action]');
             if (!btn) return;
             const row = btn.closest('.staff-row');
@@ -3583,11 +4034,16 @@
         });
 
         listEl.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && editingId) saveEdit(editingId);
+            if (e.key === 'Enter' && editingId && CloudDB.isAdmin()) saveEdit(editingId);
         });
 
         return {
             render,
+            syncFromCloud,
+            onEnter() {
+                render();
+                syncFromCloud(true);
+            },
             onLeave() {
                 editingId = null;
                 disarmReset();
@@ -3719,6 +4175,8 @@
         const startTopBestEl = document.getElementById('pa-start-top-best');
 
         const boardModalEl = document.getElementById('pa-board-modal');
+        const boardStatusEl = document.getElementById('pa-board-status');
+        const boardRefreshBtn = document.getElementById('pa-board-refresh');
         const boardListEl = document.getElementById('pa-board-list');
         const boardCloseBtn = document.getElementById('pa-board-close');
         const openBoardStartBtn = document.getElementById('pa-open-board-start');
@@ -3727,6 +4185,7 @@
         const tabMyRunsBtn = document.getElementById('pa-tab-myruns');
 
         const GAME_BOARD_KEY = 'magicTipGameBoard_v1';
+        const GAME_PENDING_KEY = 'magicTipPendingScores_v1';
 
         const PHYSICS = {
             START_X: 100,
@@ -3837,7 +4296,19 @@
             damageFlashTimer = setTimeout(() => damageFlashEl.classList.remove('active'), 160);
         }
 
-        // --- Leaderboard & Pinned Player Storage ---
+        // --- Global Cloud Leaderboard + Offline Queue + Pinned Player Storage ---
+        let syncingScores = false;
+        let armedDeletePlayer = null;
+        let armedDeleteTimer = null;
+
+        function setBoardBadge(mode, text) {
+            if (!boardStatusEl) return;
+            boardStatusEl.classList.remove('online', 'offline');
+            if (mode === 'online') boardStatusEl.classList.add('online');
+            else if (mode === 'offline') boardStatusEl.classList.add('offline');
+            boardStatusEl.textContent = text;
+        }
+
         function loadBoard() {
             try {
                 const raw = localStorage.getItem(GAME_BOARD_KEY);
@@ -3856,6 +4327,18 @@
 
         function saveBoard(board) {
             try { localStorage.setItem(GAME_BOARD_KEY, JSON.stringify(board)); } catch (e) {}
+        }
+
+        function loadPendingScores() {
+            try {
+                const raw = localStorage.getItem(GAME_PENDING_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) { return []; }
+        }
+
+        function savePendingScores(queue) {
+            try { localStorage.setItem(GAME_PENDING_KEY, JSON.stringify(queue)); } catch (e) {}
         }
 
         function getPinnedName(board) {
@@ -3884,10 +4367,94 @@
                 .sort((a, b) => (b.best - a.best) || (b.games - a.games) || a.name.localeCompare(b.name));
         }
 
-        function formatRunTimestamp() {
-            const d = new Date();
+        function formatRunTimestamp(isoOrDate) {
+            const d = isoOrDate ? new Date(isoOrDate) : new Date();
+            if (isNaN(d.getTime())) return '';
             const p = (n) => String(n).padStart(2, '0');
             return `${p(d.getDate())}.${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`;
+        }
+
+        function buildPlayersMapFromCloud(rows, pendingQueue) {
+            const players = {};
+            const addRow = (name, s, d, e, dateStr) => {
+                const clean = String(name || '').trim();
+                if (!clean) return;
+                if (!players[clean]) players[clean] = { best: 0, games: 0, history: [] };
+                const entry = players[clean];
+                const sc = Number(s) || 0;
+                if (sc > entry.best) entry.best = sc;
+                entry.games += 1;
+                if (entry.history.length < 15) {
+                    entry.history.push({
+                        score: sc,
+                        dist: Number(d) || 0,
+                        eggs: Number(e) || 0,
+                        date: dateStr
+                    });
+                }
+            };
+
+            for (let i = pendingQueue.length - 1; i >= 0; i--) {
+                const r = pendingQueue[i];
+                addRow(r.player_name, r.score, r.dist, r.eggs, formatRunTimestamp(r.ts) + ' ⏳');
+            }
+            for (let i = 0; i < rows.length; i++) {
+                const r = rows[i];
+                addRow(r.player_name, r.score, r.dist, r.eggs, formatRunTimestamp(r.created_at));
+            }
+            return players;
+        }
+
+        async function flushPendingScores() {
+            const queue = loadPendingScores();
+            if (!queue.length) return true;
+            const remaining = [];
+            for (let i = 0; i < queue.length; i++) {
+                try {
+                    await CloudDB.insertScore(queue[i]);
+                } catch (e) {
+                    for (let k = i; k < queue.length; k++) remaining.push(queue[k]);
+                    savePendingScores(remaining);
+                    return false;
+                }
+            }
+            savePendingScores([]);
+            return true;
+        }
+
+        async function syncCloudScores(silent = true) {
+            if (syncingScores) return;
+            syncingScores = true;
+            setBoardBadge('syncing', '⏳ SYNC');
+            try {
+                await flushPendingScores();
+                const rows = await CloudDB.fetchScores();
+                const pending = loadPendingScores();
+                const board = loadBoard();
+                board.players = buildPlayersMapFromCloud(rows, pending);
+                saveBoard(board);
+                setBoardBadge('online', '☁️ LIVE');
+                refreshPlayerCard();
+                if (boardModalEl.classList.contains('open')) renderLeaderboardModal();
+                if (deathScreenEl.style.display === 'flex') {
+                    const pinned = getPinnedName(board);
+                    const ranked = getRankedPlayers(board);
+                    const myEntry = board.players[pinned];
+                    const myBest = myEntry ? (Number(myEntry.best) || 0) : score;
+                    const rankIdx = ranked.findIndex(r => r.name === pinned);
+                    const rankNum = rankIdx >= 0 ? rankIdx + 1 : ranked.length;
+                    deathMetaEl.textContent = `${pinned} · BEST: ${myBest} · GLOBAL #${rankNum} / ${ranked.length}`;
+                }
+                if (!silent) showToast('Leaderboard updated ✓');
+            } catch (e) {
+                setBoardBadge('offline', '📴 OFFLINE');
+                if (!silent) {
+                    FX.error();
+                    showToast('Offline — showing cached records');
+                }
+            } finally {
+                syncingScores = false;
+            }
         }
 
         function recordRunScore(finalScore, finalDist, finalEggs) {
@@ -3911,6 +4478,19 @@
             });
             if (entry.history.length > 15) entry.history.length = 15;
             saveBoard(board);
+
+            const queue = loadPendingScores();
+            queue.push({
+                player_name: name,
+                score: finalScore,
+                dist: finalDist,
+                eggs: finalEggs,
+                ts: new Date().toISOString()
+            });
+            if (queue.length > 50) queue.splice(0, queue.length - 50);
+            savePendingScores(queue);
+
+            syncCloudScores(true);
 
             const ranked = getRankedPlayers(board);
             const rankIdx = ranked.findIndex(r => r.name === name);
@@ -3987,9 +4567,16 @@
             showToast(`Pinned: ${clean}`);
         }
 
+        function clearArmedDelete() {
+            armedDeletePlayer = null;
+            clearTimeout(armedDeleteTimer);
+            armedDeleteTimer = null;
+        }
+
         function renderLeaderboardModal() {
             const board = loadBoard();
             const pinned = getPinnedName(board);
+            const isAdmin = CloudDB.isAdmin();
             tabRankingBtn.classList.toggle('active', activeBoardTab === 'ranking');
             tabMyRunsBtn.classList.toggle('active', activeBoardTab === 'myruns');
 
@@ -4003,6 +4590,10 @@
                 boardListEl.innerHTML = ranked.map((r, i) => {
                     const rankLabel = i < 3 ? medals[i] : `#${i + 1}`;
                     const isMe = r.name === pinned ? 'me' : '';
+                    const isArmed = armedDeletePlayer === r.name;
+                    const delBtn = isAdmin
+                        ? `<button type="button" class="pa-board-del ${isArmed ? 'armed' : ''}" data-del-player="${escapeHtml(r.name)}">${isArmed ? 'SURE?' : '🗑️'}</button>`
+                        : '';
                     return `
                         <div class="pa-board-row ${isMe}">
                             <span class="pa-board-rank">${rankLabel}</span>
@@ -4011,6 +4602,7 @@
                                 <div class="pa-board-sub">${r.games} run${r.games === 1 ? '' : 's'}</div>
                             </div>
                             <span class="pa-board-score">${r.best}</span>
+                            ${delBtn}
                         </div>`;
                 }).join('');
             } else {
@@ -4041,12 +4633,15 @@
 
         function openLeaderboard(tab = 'ranking') {
             FX.tap();
+            clearArmedDelete();
             activeBoardTab = tab;
             renderLeaderboardModal();
             boardModalEl.classList.add('open');
+            syncCloudScores(true);
         }
 
         function closeLeaderboard() {
+            clearArmedDelete();
             boardModalEl.classList.remove('open');
         }
 
@@ -4063,10 +4658,39 @@
 
         openBoardStartBtn.addEventListener('click', () => openLeaderboard('ranking'));
         openBoardDeathBtn.addEventListener('click', () => openLeaderboard('ranking'));
+        boardRefreshBtn.addEventListener('click', () => { FX.tap(); syncCloudScores(false); });
         boardCloseBtn.addEventListener('click', () => { FX.tap(); closeLeaderboard(); });
         boardModalEl.addEventListener('click', (e) => { if (e.target === boardModalEl) closeLeaderboard(); });
-        tabRankingBtn.addEventListener('click', () => { FX.tap(); activeBoardTab = 'ranking'; renderLeaderboardModal(); });
-        tabMyRunsBtn.addEventListener('click', () => { FX.tap(); activeBoardTab = 'myruns'; renderLeaderboardModal(); });
+        tabRankingBtn.addEventListener('click', () => { FX.tap(); clearArmedDelete(); activeBoardTab = 'ranking'; renderLeaderboardModal(); });
+        tabMyRunsBtn.addEventListener('click', () => { FX.tap(); clearArmedDelete(); activeBoardTab = 'myruns'; renderLeaderboardModal(); });
+
+        boardListEl.addEventListener('click', async (e) => {
+            const btn = e.target.closest('[data-del-player]');
+            if (!btn || !CloudDB.isAdmin()) return;
+            const targetName = btn.dataset.delPlayer;
+            if (armedDeletePlayer !== targetName) {
+                FX.tap();
+                armedDeletePlayer = targetName;
+                clearTimeout(armedDeleteTimer);
+                armedDeleteTimer = setTimeout(() => {
+                    armedDeletePlayer = null;
+                    renderLeaderboardModal();
+                }, 3000);
+                renderLeaderboardModal();
+                return;
+            }
+            clearArmedDelete();
+            try {
+                await CloudDB.deletePlayerScores(targetName);
+                savePendingScores(loadPendingScores().filter(r => r.player_name !== targetName));
+                FX.success();
+                showToast(`Cleared: ${targetName}`);
+                await syncCloudScores(true);
+            } catch (err) {
+                FX.error();
+                showToast('Failed to delete scores');
+            }
+        });
 
         function resizeCanvases() {
             const w = rootEl.clientWidth || window.innerWidth;
@@ -5179,6 +5803,7 @@
             document.body.classList.add('play-mode');
             FX.syncToggleUI();
             refreshPlayerCard();
+            syncCloudScores(true);
             closeLeaderboard();
             closePlayerPicker();
 
@@ -5248,7 +5873,16 @@
             }
         }
 
-        return { enter, leave, syncSound };
+        return {
+            enter,
+            leave,
+            syncSound,
+            refreshStaffNames() {
+                refreshPlayerCard();
+                if (pickerModalEl.classList.contains('open')) renderPlayerPickerModal();
+            },
+            syncCloudScores
+        };
     })();
 
     document.getElementById('btn-play-sound').addEventListener('click', () => FX.toggleSound());
@@ -5257,6 +5891,14 @@
     AppLayers.hooks.onLeavePlay = () => PenisAdventureModule.leave();
 
     IntroController.start();
+
+    // Тихая облачная синхронизация при запуске и при возврате интернета
+    StaffManager.syncFromCloud(true);
+    PenisAdventureModule.syncCloudScores(true);
+    window.addEventListener('online', () => {
+        StaffManager.syncFromCloud(true);
+        PenisAdventureModule.syncCloudScores(true);
+    });
 
     // --- РЕГИСТРАЦИЯ SERVICE WORKER ДЛЯ PWA (РАБОТАЕТ НА HTTPS / LOCALHOST) ---
     if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
