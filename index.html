@@ -693,6 +693,23 @@
         color: #fff;
     }
 
+    .menu-btn-staff {
+        background: linear-gradient(145deg, #433a33, #312a25);
+        color: var(--champagne);
+        border: 2px solid rgba(224, 201, 166, 0.65);
+        font-size: clamp(16px, 4.6vw, 19px);
+        letter-spacing: 2px;
+        white-space: nowrap;
+    }
+    .menu-btn-staff:hover { background: linear-gradient(145deg, #4f453d, #3b332d); }
+    .menu-btn-staff:active {
+        box-shadow: none;
+        border: 3px solid #ffffff !important;
+        transform: translateY(4px) scale(1.03);
+        background: #594d44;
+        color: #fff;
+    }
+
     .menu-btn-play {
         background: linear-gradient(145deg, #6e5e51, #574a3f);
         color: var(--beige-light);
@@ -708,6 +725,162 @@
         transform: translateY(4px) scale(1.03);
         background: #847263;
         color: #fff;
+    }
+
+    /* =========================================
+       СЛОЙ DARBINIEKI (РЕДАКТОР СОТРУДНИКОВ)
+       ========================================= */
+    #layer-staff.active {
+        align-items: flex-start;
+    }
+    .staff-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+    .staff-tab-btn {
+        flex: 1;
+        background-color: var(--accent-bg);
+        color: #b5a495;
+        border: 2px solid rgba(255, 255, 255, 0.25);
+        border-radius: 8px;
+        padding: 11px 8px;
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        font-family: inherit;
+        transition: all 0.15s ease;
+    }
+    .staff-tab-btn.active {
+        background-color: var(--beige-sand);
+        color: #1f1b18;
+        border-color: #ffffff;
+    }
+    .staff-add-box {
+        background-color: var(--accent-bg);
+        border: 2px solid rgba(255, 255, 255, 0.45);
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .staff-add-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+    .staff-add-row input {
+        height: 44px;
+        padding: 8px 10px;
+        font-size: 15px;
+    }
+    .staff-add-coeff {
+        width: 82px !important;
+        flex: 0 0 82px;
+        text-align: center;
+    }
+    .staff-add-btn {
+        background-color: var(--beige-sand);
+        color: #1f1b18;
+        border: 2px solid rgba(255, 255, 255, 0.5);
+        border-radius: 6px;
+        padding: 11px 14px;
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        font-family: inherit;
+        white-space: nowrap;
+        transition: all 0.15s ease;
+    }
+    .staff-add-btn:active { transform: scale(0.97); background-color: var(--champagne); }
+    .staff-list {
+        background-color: var(--accent-bg);
+        border: 2px solid rgba(255, 255, 255, 0.45);
+        border-radius: 8px;
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .staff-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        background-color: #25201c;
+        border: 1.5px solid rgba(255, 255, 255, 0.18);
+        border-radius: 6px;
+    }
+    .staff-row-num {
+        font-size: 12px;
+        font-weight: 700;
+        color: #b5a495;
+        width: 24px;
+        flex-shrink: 0;
+    }
+    .staff-row-main {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .staff-row-name {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--beige-light);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .staff-row-coeff-badge {
+        font-size: 11px;
+        font-weight: 800;
+        color: #1f1b18;
+        background-color: var(--champagne);
+        padding: 2px 6px;
+        border-radius: 4px;
+        flex-shrink: 0;
+    }
+    .staff-row-main input {
+        height: 36px;
+        padding: 4px 8px;
+        font-size: 14px;
+    }
+    .staff-row-main input.staff-edit-coeff {
+        width: 64px;
+        flex: 0 0 64px;
+        text-align: center;
+    }
+    .staff-icon-btn {
+        background-color: var(--accent-bg);
+        color: var(--beige-light);
+        border: 1.5px solid rgba(255, 255, 255, 0.3);
+        border-radius: 6px;
+        width: 34px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: all 0.15s ease;
+    }
+    .staff-icon-btn:active { transform: scale(0.92); }
+    .staff-icon-btn.save { background-color: #396b3d; border-color: #8fd194; color: #fff; }
+    .staff-icon-btn.del { color: #e28787; border-color: rgba(217, 119, 119, 0.45); }
+    .staff-empty {
+        text-align: center;
+        color: #b5a495;
+        font-size: 13px;
+        padding: 16px 8px;
     }
 
     .layer-top-bar {
@@ -894,8 +1067,8 @@
         top: max(10px, env(safe-area-inset-top, 10px));
         left: 12px;
         color: #fff;
-        font-size: 18px;
-        font-weight: 700;
+        font-size: 16px;
+        font-weight: 800;
         text-shadow: 2px 2px 0 #000;
         z-index: 10;
         pointer-events: none;
@@ -903,12 +1076,56 @@
         font-variant-numeric: tabular-nums;
     }
 
+    #layer-play .pa-hud-counters {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 2px;
+        font-size: 13px;
+        font-weight: 800;
+        color: #ffffff;
+        text-shadow: 1px 1px 0 #000;
+    }
+
+    #layer-play .pa-hud-meta {
+        font-size: 11.5px;
+        color: #ffe8a3;
+        margin-top: 2px;
+        letter-spacing: 0.4px;
+    }
+
     #layer-play .pa-hp-bar {
-        width: 150px;
+        width: 160px;
         height: 12px;
         background: #444;
         border: 2px solid #fff;
         margin-top: 5px;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #layer-play .pa-ui.idle-warning .pa-hp-bar {
+        border-color: #ff4444;
+        box-shadow: 0 0 14px rgba(255, 51, 51, 0.95);
+        animation: paIdlePulse 0.42s ease-in-out infinite;
+    }
+
+    @keyframes paIdlePulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+
+    #layer-play .pa-idle-alert {
+        display: none;
+        margin-top: 4px;
+        font-size: 12px;
+        font-weight: 900;
+        color: #ff5555;
+        letter-spacing: 1px;
+        text-shadow: 1px 1px 0 #000;
+    }
+
+    #layer-play .pa-ui.idle-warning .pa-idle-alert {
+        display: block;
     }
 
     #layer-play #pa-hp-fill {
@@ -916,6 +1133,21 @@
         height: 100%;
         background: #ff3333;
         transition: width 0.1s linear;
+    }
+
+    #layer-play .pa-damage-flash {
+        position: absolute;
+        inset: 0;
+        z-index: 15;
+        pointer-events: none;
+        box-shadow: inset 0 0 55px rgba(255, 35, 35, 0.85);
+        background: rgba(255, 25, 25, 0.14);
+        opacity: 0;
+        transition: opacity 0.18s ease-out;
+    }
+    #layer-play .pa-damage-flash.active {
+        opacity: 1;
+        transition: opacity 0.04s ease-in;
     }
 
     #layer-play .pa-controls {
@@ -931,19 +1163,337 @@
     }
 
     #layer-play .pa-btn {
-        width: 65px;
-        height: 65px;
-        background: rgba(255, 255, 255, 0.28);
+        width: 68px;
+        height: 68px;
+        background: rgba(25, 21, 18, 0.34);
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
         color: #fff;
-        font-size: 24px;
-        border: 2px solid #fff;
+        font-size: 26px;
+        border: 2.5px solid rgba(255, 255, 255, 0.82);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
         user-select: none;
         touch-action: none;
         -webkit-tap-highlight-color: transparent;
+        transition: background-color 0.05s ease, transform 0.05s ease, box-shadow 0.05s ease, color 0.05s ease;
+    }
+
+    #layer-play .pa-btn.pressed {
+        background: rgba(255, 255, 255, 0.58);
+        color: #1f1b18;
+        border-color: #ffffff;
+        box-shadow: 0 0 22px rgba(255, 255, 255, 0.9), inset 0 0 12px rgba(255, 255, 255, 0.55);
+        transform: scale(0.87);
+    }
+
+    /* Player Pin & Leaderboard UI inside game overlays */
+    #layer-play .pa-player-card {
+        margin-top: 16px;
+        width: min(320px, 86vw);
+        background: rgba(25, 21, 18, 0.88);
+        border: 2px solid rgba(224, 201, 166, 0.65);
+        border-radius: 10px;
+        padding: 12px 14px;
+        text-align: left;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+    }
+
+    #layer-play .pa-player-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    #layer-play .pa-player-label {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--champagne);
+        margin-bottom: 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    #layer-play .pa-player-trigger {
+        flex: 1;
+        min-width: 0;
+        background: linear-gradient(145deg, #38312b, #28221f);
+        color: var(--beige-light);
+        border: 2px solid rgba(224, 201, 166, 0.75);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 15px;
+        font-weight: 800;
+        font-family: inherit;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        text-align: left;
+        touch-action: manipulation;
+        transition: border-color 0.15s ease, transform 0.08s ease;
+    }
+    #layer-play .pa-player-trigger:active {
+        border-color: #ffffff;
+        transform: scale(0.98);
+    }
+    #layer-play .pa-player-trigger-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        flex: 1;
+    }
+    #layer-play .pa-player-arrow {
+        font-size: 11px;
+        color: var(--champagne);
+        flex-shrink: 0;
+    }
+
+    #layer-play .pa-picker-custom {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+    #layer-play .pa-picker-custom input {
+        height: 40px;
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+    #layer-play .pa-mini-btn {
+        background: var(--beige-sand);
+        color: #1f1b18;
+        border: 2px solid rgba(255, 255, 255, 0.45);
+        border-radius: 6px;
+        padding: 7px 13px;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        cursor: pointer;
+        font-family: inherit;
+        white-space: nowrap;
+        touch-action: manipulation;
+    }
+    #layer-play .pa-mini-btn:active { transform: scale(0.95); }
+
+    #layer-play .pa-picker-item {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 11px 12px;
+        background: #1f1b18;
+        color: var(--beige-light);
+        border: 1.5px solid rgba(255, 255, 255, 0.14);
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        text-align: left;
+        touch-action: manipulation;
+        transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    #layer-play .pa-picker-item:active { transform: scale(0.98); }
+    #layer-play .pa-picker-item.selected {
+        background: var(--beige-sand);
+        color: #1f1b18;
+        border-color: #ffffff;
+    }
+    #layer-play .pa-picker-item .pa-picker-check {
+        font-size: 14px;
+        font-weight: 900;
+        flex-shrink: 0;
+    }
+    #layer-play .pa-death-breakdown {
+        font-size: 13px;
+        color: #f5ebd6;
+        margin-top: 4px;
+        font-weight: 700;
+        text-shadow: 1px 1px 0 #000;
+    }
+
+    #layer-play .pa-stats-strip {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        font-size: 12px;
+        font-weight: 700;
+        color: #f5ebd6;
+        font-variant-numeric: tabular-nums;
+    }
+    #layer-play .pa-stats-strip strong {
+        color: var(--champagne);
+    }
+
+    #layer-play .pa-sec-btn {
+        margin-top: 12px;
+        padding: 10px 22px;
+        background: rgba(31, 27, 24, 0.85);
+        color: var(--champagne);
+        border: 2px solid var(--champagne);
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        cursor: pointer;
+        font-family: inherit;
+        touch-action: manipulation;
+    }
+    #layer-play .pa-sec-btn:active { transform: scale(0.96); }
+
+    #layer-play .pa-death-summary {
+        margin-bottom: 14px;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+    }
+    #layer-play .pa-death-score {
+        font-size: 26px;
+        font-weight: 900;
+        color: #fff;
+        text-shadow: 2px 2px 0 #000;
+    }
+    #layer-play .pa-death-meta {
+        font-size: 13px;
+        color: var(--champagne);
+        margin-top: 4px;
+        font-weight: 700;
+    }
+    #layer-play .pa-new-record-badge {
+        display: none;
+        margin: 8px auto 0;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: #ffd700;
+        color: #1f1b18;
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        width: fit-content;
+    }
+    #layer-play .pa-new-record-badge.visible { display: inline-block; }
+
+    /* Leaderboard Modal */
+    #layer-play .pa-board-modal {
+        position: absolute;
+        inset: 0;
+        z-index: 260;
+        background: rgba(0, 0, 0, 0.78);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+    }
+    #layer-play .pa-board-modal.open {
+        display: flex;
+    }
+    #layer-play .pa-board-box {
+        width: min(380px, 94vw);
+        max-height: 82vh;
+        background: #25201c;
+        border: 2px solid var(--champagne);
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        color: #f5ebd6;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
+    }
+    #layer-play .pa-board-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+    }
+    #layer-play .pa-board-head h3 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 900;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--champagne);
+    }
+    #layer-play .pa-board-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+    #layer-play .pa-board-tab {
+        flex: 1;
+        padding: 8px;
+        background: #38312b;
+        color: #b5a495;
+        border: 1.5px solid rgba(255, 255, 255, 0.2);
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        font-family: inherit;
+    }
+    #layer-play .pa-board-tab.active {
+        background: var(--beige-sand);
+        color: #1f1b18;
+        border-color: #fff;
+    }
+    #layer-play .pa-board-list {
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-variant-numeric: tabular-nums;
+    }
+    #layer-play .pa-board-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 11px;
+        background: #1f1b18;
+        border: 1.5px solid rgba(255, 255, 255, 0.14);
+        border-radius: 7px;
+        font-size: 14px;
+        font-weight: 700;
+    }
+    #layer-play .pa-board-row.me {
+        border-color: var(--champagne);
+        background: rgba(224, 201, 166, 0.14);
+    }
+    #layer-play .pa-board-rank {
+        width: 30px;
+        font-weight: 900;
+        color: var(--champagne);
+        flex-shrink: 0;
+    }
+    #layer-play .pa-board-name {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    #layer-play .pa-board-sub {
+        font-size: 11px;
+        color: #b5a495;
+        font-weight: 600;
+    }
+    #layer-play .pa-board-score {
+        font-size: 16px;
+        font-weight: 900;
+        color: #fff;
+        flex-shrink: 0;
     }
     /* =========================================
        СЛОЙ 0: ПРЕЗЕНТАЦИОННАЯ ЗАСТАВКА (МОНЕТА)
@@ -1264,10 +1814,36 @@
                     <span>START</span>
                     <span class="menu-shift-status" id="menu-shift-status"><span class="status-dot"></span>Aktīva maiņa</span>
                 </button>
+                <button type="button" class="menu-btn menu-btn-staff" id="btn-menu-staff">DARBINIEKI</button>
                 <button type="button" class="menu-btn menu-btn-play" id="btn-menu-play">TAKE A BREAK</button>
             </div>
         </div>
         <div class="menu-brand-footer"><span class="footer-horeca">HoReCa</span><span class="footer-tharsis">tharsis</span></div>
+    </div>
+</div>
+
+<!-- ================= СЛОЙ 1.5: ДАРБИНИЕКИ (СПИСОК СОТРУДНИКОВ) ================= -->
+<div class="app-layer" id="layer-staff">
+    <div class="widget" id="staff-widget">
+        <div class="layer-top-bar">
+            <button type="button" class="back-btn" id="btn-staff-back">BACK</button>
+        </div>
+        <div class="header-box">
+            <h1>Darbinieki</h1>
+        </div>
+        <div class="staff-tabs">
+            <button type="button" class="staff-tab-btn active" id="staff-tab-waiters">Viesmīļi</button>
+            <button type="button" class="staff-tab-btn" id="staff-tab-assists">Palīgi</button>
+        </div>
+        <div class="staff-add-box">
+            <div class="staff-add-row">
+                <input type="text" id="staff-new-name" maxlength="32" placeholder="Jauns darbinieks...">
+                <input type="number" id="staff-new-coeff" class="staff-add-coeff" min="0.1" max="5" step="0.1" value="0.5" placeholder="0.5" style="display:none;">
+            </div>
+            <button type="button" class="staff-add-btn" id="btn-staff-add">+ Pievienot</button>
+        </div>
+        <div class="staff-list" id="staff-list-container"></div>
+        <button type="button" class="reset-btn-large" id="btn-staff-reset">Atjaunot sākotnējo sarakstu</button>
     </div>
 </div>
 
@@ -1386,21 +1962,82 @@
             <canvas id="pa-intro-canvas"></canvas>
             <div id="pa-intro-content" class="pa-intro-content">
                 <h1 class="pa-game-title">PENIS ADVENTURE</h1>
-                <button type="button" class="pa-btn-start" id="pa-start-btn">СТАРТ</button>
-                <div class="pa-hint">ПК: A/D или ←/→ — бег | W / ↑ / Пробел — прыжок | F / Shift — выстрел</div>
+                <button type="button" class="pa-btn-start" id="pa-start-btn">START</button>
+
+                <div class="pa-player-card">
+                    <div class="pa-player-label">
+                        <span>📌 PINNED PLAYER</span>
+                        <span id="pa-start-rank">RANK: —</span>
+                    </div>
+                    <div class="pa-player-row">
+                        <button type="button" class="pa-player-trigger" id="pa-player-trigger" aria-label="Select player">
+                            <span class="pa-player-trigger-name" id="pa-player-trigger-name">Player</span>
+                            <span class="pa-player-arrow">▼</span>
+                        </button>
+                    </div>
+                    <div class="pa-stats-strip">
+                        <span>MY BEST: <strong id="pa-start-my-best">0</strong></span>
+                        <span>TOP RECORD: <strong id="pa-start-top-best">0</strong></span>
+                    </div>
+                </div>
+
+                <button type="button" class="pa-sec-btn" id="pa-open-board-start">🏆 LEADERBOARD</button>
+                <div class="pa-hint">PC: A/D or ←/→ — move | W / ↑ / Space — jump | F / Shift — shoot</div>
             </div>
         </div>
 
         <div id="pa-death-screen" class="pa-overlay" style="display:none;">
-            <h2 style="text-align:center; color:#f33; font-size: 36px; text-shadow: 2px 2px 0 #000; margin: 0 0 24px 0;">ИГРА ОКОНЧЕНА</h2>
-            <button type="button" class="pa-btn-start" id="pa-restart-btn">РЕСТАРТ</button>
+            <h2 style="text-align:center; color:#f33; font-size: 36px; text-shadow: 2px 2px 0 #000; margin: 0 0 12px 0;">GAME OVER</h2>
+            <div class="pa-death-summary">
+                <div class="pa-death-score">SCORE: <span id="pa-death-score">0</span></div>
+                <div class="pa-death-breakdown" id="pa-death-breakdown"></div>
+                <div class="pa-death-meta" id="pa-death-meta"></div>
+                <div class="pa-new-record-badge" id="pa-new-record-badge">🏆 NEW PERSONAL BEST!</div>
+            </div>
+            <button type="button" class="pa-btn-start" id="pa-restart-btn">RESTART</button>
+            <button type="button" class="pa-sec-btn" id="pa-open-board-death">🏆 LEADERBOARD</button>
+        </div>
+
+        <div id="pa-picker-modal" class="pa-board-modal">
+            <div class="pa-board-box">
+                <div class="pa-board-head">
+                    <h3>📌 Select Player</h3>
+                    <button type="button" class="back-btn" id="pa-picker-close">CLOSE</button>
+                </div>
+                <div class="pa-picker-custom">
+                    <input type="text" id="pa-custom-nick-input" maxlength="24" placeholder="Custom nickname...">
+                    <button type="button" class="pa-mini-btn" id="pa-custom-nick-save">PIN</button>
+                </div>
+                <div class="pa-board-list" id="pa-picker-list"></div>
+            </div>
+        </div>
+
+        <div id="pa-board-modal" class="pa-board-modal">
+            <div class="pa-board-box">
+                <div class="pa-board-head">
+                    <h3>🏆 Records</h3>
+                    <button type="button" class="back-btn" id="pa-board-close">CLOSE</button>
+                </div>
+                <div class="pa-board-tabs">
+                    <button type="button" class="pa-board-tab active" id="pa-tab-ranking">TOP PLAYERS</button>
+                    <button type="button" class="pa-board-tab" id="pa-tab-myruns">MY RECORDS</button>
+                </div>
+                <div class="pa-board-list" id="pa-board-list"></div>
+            </div>
         </div>
 
         <div id="pa-ui" class="pa-ui">
-            Очки: <span id="pa-score">0</span>
+            <div>SCORE: <span id="pa-score">0</span></div>
+            <div class="pa-hud-counters">
+                <span>🏃 <span id="pa-dist-score">0</span></span>
+                <span>🥚 <span id="pa-egg-count">0</span> (+<span id="pa-egg-score">0</span>)</span>
+            </div>
+            <div class="pa-hud-meta"><span id="pa-hud-player">Player</span> · BEST: <span id="pa-hud-best">0</span></div>
             <div class="pa-hp-bar"><div id="pa-hp-fill"></div></div>
+            <div class="pa-idle-alert">⚠️ KEEP MOVING!</div>
         </div>
 
+        <div id="pa-damage-flash" class="pa-damage-flash"></div>
         <canvas id="pa-game"></canvas>
 
         <div id="pa-controls" class="pa-controls">
@@ -1626,7 +2263,16 @@
     const FIXED_TAX_PERCENT = 25.5;
     const FIXED_KITCHEN_PREF = 'cash';
 
-    const NAMES_LIST = [
+    function escapeHtml(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    const DEFAULT_NAMES_LIST = [
         { id: "u_aleksejs", name: "Aleksejs" },
         { id: "u_sergejs", name: "Sergejs" },
         { id: "u_mihails_z", name: "Mihails zale" },
@@ -1645,12 +2291,49 @@
         { id: "u_diego", name: "DIEGO" }
     ];
 
-    const ASSIST_NAMES_LIST = [
+    const DEFAULT_ASSIST_NAMES_LIST = [
         { id: "a_hostess", name: "Hostess", defaultCoeff: 0.7 },
         { id: "a_paligs_1", name: "Paligs 1", defaultCoeff: 0.5 },
         { id: "a_paligs_2", name: "Paligs 2", defaultCoeff: 0.5 },
         { id: "a_paligs_3", name: "Paligs 3", defaultCoeff: 0.5 }
     ];
+
+    const STAFF_STORAGE_KEY = 'magicTipStaff_v1';
+    let NAMES_LIST = DEFAULT_NAMES_LIST.map(x => ({ ...x }));
+    let ASSIST_NAMES_LIST = DEFAULT_ASSIST_NAMES_LIST.map(x => ({ ...x }));
+
+    function loadStaffLists() {
+        try {
+            const raw = localStorage.getItem(STAFF_STORAGE_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.waiters)) {
+                NAMES_LIST = parsed.waiters
+                    .filter(x => x && typeof x.id === 'string' && typeof x.name === 'string' && x.name.trim())
+                    .map(x => ({ id: x.id, name: x.name.trim() }));
+            }
+            if (Array.isArray(parsed.assists)) {
+                ASSIST_NAMES_LIST = parsed.assists
+                    .filter(x => x && typeof x.id === 'string' && typeof x.name === 'string' && x.name.trim())
+                    .map(x => ({
+                        id: x.id,
+                        name: x.name.trim(),
+                        defaultCoeff: (typeof x.defaultCoeff === 'number' && x.defaultCoeff > 0) ? x.defaultCoeff : 0.5
+                    }));
+            }
+        } catch (e) { console.error(e); }
+    }
+
+    function saveStaffLists() {
+        try {
+            localStorage.setItem(STAFF_STORAGE_KEY, JSON.stringify({
+                waiters: NAMES_LIST,
+                assists: ASSIST_NAMES_LIST
+            }));
+        } catch (e) { console.error(e); }
+    }
+
+    loadStaffLists();
 
     function getDefaultAssistCoeff(nameId) {
         const found = ASSIST_NAMES_LIST.find(n => n.id === nameId);
@@ -1680,11 +2363,12 @@
                 syncArraySize('assistFixed');
                 syncArraySize('assistFloat');
 
-                // Санитизация данных: очищаем дубликаты
+                // Санитизация данных: очищаем удалённые и дубликаты
                 const seenIds = new Set();
                 state.waiters.forEach(w => {
                     if (w.nameId !== 'none') {
-                        if (seenIds.has(w.nameId)) {
+                        const exists = NAMES_LIST.some(n => n.id === w.nameId);
+                        if (!exists || seenIds.has(w.nameId)) {
                             w.nameId = 'none';
                         } else {
                             seenIds.add(w.nameId);
@@ -1812,7 +2496,7 @@
             const isSelected = opt.value === selectedValue;
             if (isSelected) currentLabel = opt.shortLabel || opt.label;
             const disabledAttr = opt.disabled ? 'data-disabled="true" style="opacity: 0.3; pointer-events: none;"' : '';
-            optionsHtml += `<div class="custom-dropdown-option ${isSelected ? 'selected' : ''}" data-value="${opt.value}" ${disabledAttr}>${opt.label}</div>`;
+            optionsHtml += `<div class="custom-dropdown-option ${isSelected ? 'selected' : ''}" data-value="${escapeHtml(opt.value)}" ${disabledAttr}>${escapeHtml(opt.label)}</div>`;
         });
 
         const indexAttr = dataIndex !== null ? `data-index="${dataIndex}"` : '';
@@ -1821,7 +2505,7 @@
 
         return `
             <div class="custom-select ${nameClass} ${extraClass}" data-custom-select="${dataKey}" ${indexAttr}>
-                <span class="selected-label">${currentLabel || fallbackLabel}</span>
+                <span class="selected-label">${escapeHtml(currentLabel || fallbackLabel)}</span>
                 <div class="custom-dropdown-options">${optionsHtml}</div>
             </div>
         `;
@@ -2148,19 +2832,21 @@
         const resultBox = document.getElementById('result-box');
         errorMsg.style.display = 'none'; resultBox.style.display = 'none';
 
-        const tipCash = parseFloat(state.global.tipCash) || 0;
-        const tipCardDirty = parseFloat(state.global.tipCardDirty) || 0;
+        const parseNum = (v) => parseFloat(String(v ?? '').replace(',', '.'));
+        const tipCash = parseNum(state.global.tipCash) || 0;
+        const tipCardDirty = parseNum(state.global.tipCardDirty) || 0;
+        if (tipCash < 0 || tipCardDirty < 0) return showError("Kļūda: Summas nevar būt negatīvas!");
         const taxPercent = FIXED_TAX_PERCENT;
         
         const taxFactor = taxPercent < 100 ? (1 - taxPercent / 100) : 1; 
         const tipCardClean = Math.round(tipCardDirty * taxFactor * 100) / 100;
-        const totalTip = tipCash + tipCardClean; 
+        const totalTip = Math.round((tipCash + tipCardClean) * 100) / 100; 
         
-        if (totalTip === 0) return showError("Kļūda: Ievadiet dzeramnaudas summu!");
+        if (totalTip <= 0) return showError("Kļūda: Ievadiet dzeramnaudas summu!");
 
-        const globalShiftHours = parseFloat(state.global.totalHours) || 0;
-        const weightDay = parseFloat(state.global.weightDay) || 1.0;
-        const weightEvening = parseFloat(state.global.weightEvening) || 1.3;
+        const globalShiftHours = parseNum(state.global.totalHours) || 0;
+        const weightDay = parseNum(state.global.weightDay) || 1.0;
+        const weightEvening = parseNum(state.global.weightEvening) || 1.3;
 
         const kitchenRaw = totalTip * 0.20;
         const hallBankRaw = totalTip * 0.80; 
@@ -2168,8 +2854,8 @@
         
         let fixedTotalRaw = 0; const fixedAssts = [];
         state.assistFixed.forEach((item, i) => {
-            const val = parseFloat(item.val) || 0;
-            if (val > 0) { fixedTotalRaw += val; fixedAssts.push({ id: i + 1, raw: val, pref: item.pref, final: 0, isLucky: false, type: 'fixed' }); }
+            const val = Math.round((parseNum(item.val) || 0) * 100) / 100;
+            if (val > 0) { fixedTotalRaw = Math.round((fixedTotalRaw + val) * 100) / 100; fixedAssts.push({ id: i + 1, raw: val, pref: item.pref, final: val, isLucky: false, type: 'fixed' }); }
         });
 
         const currentBankRaw = hallBankRaw - fixedTotalRaw;
@@ -2185,7 +2871,7 @@
 
         for (let i = 0; i < state.assistFloat.length; i++) {
             const item = state.assistFloat[i];
-            let hours = parseFloat(item.hours); let usedGlobal = false;
+            let hours = parseNum(item.hours); let usedGlobal = false;
             if (isNaN(hours)) {
                 hours = globalShiftHours;
                 usedGlobal = true;
@@ -2213,7 +2899,7 @@
 
         for (let i = 0; i < state.waiters.length; i++) {
             const item = state.waiters[i];
-            let hours = parseFloat(item.hours); let usedGlobal = false;
+            let hours = parseNum(item.hours); let usedGlobal = false;
             if (isNaN(hours)) { 
                 hours = globalShiftHours; 
                 usedGlobal = true; 
@@ -2236,16 +2922,65 @@
         floatAssts.forEach(a => { a.raw = (a.effectiveHours / totalEffectiveHours) * currentBankRaw; });
         waiters.forEach(w => { w.raw = (w.effectiveHours / totalEffectiveHours) * currentBankRaw; });
 
-        let sumFloored = 0; let kitchenFinal = Math.floor(kitchenRaw); sumFloored += kitchenFinal;
-        const roundDown = (person) => { person.final = Math.floor(person.raw); sumFloored += person.final; };
-        fixedAssts.forEach(roundDown); floatAssts.forEach(roundDown); waiters.forEach(roundDown);
+        // Честное округление целых евро методом наибольших остатков (Гамильтона):
+        // фиксированные помощники получают свою точную сумму без искажений,
+        // а переменные доли (кухня, официанты, помощники с коэффициентом) остаются строго в пределах ±1 €.
+        const kitchenSlot = { raw: kitchenRaw, final: Math.floor(kitchenRaw), rem: kitchenRaw - Math.floor(kitchenRaw), type: 'kitchen', isLucky: false };
+        let sumFloored = Math.round((kitchenSlot.final + fixedTotalRaw) * 100) / 100;
+        const roundDown = (person, typeTag) => {
+            person.final = Math.floor(person.raw);
+            person._rem = person.raw - person.final;
+            person._type = typeTag;
+            sumFloored = Math.round((sumFloored + person.final) * 100) / 100;
+        };
+        floatAssts.forEach(a => roundDown(a, 'float'));
+        waiters.forEach(w => roundDown(w, 'waiter'));
 
-        const leftoverCents = Math.round((totalTip - sumFloored) * 100) / 100;
-        let luckyPerson = null; let minVal = Infinity;
-        
-        [...fixedAssts, ...floatAssts].forEach(a => { if (a.raw > 0 && a.raw < minVal) { minVal = a.raw; luckyPerson = a; } });
-        if (!luckyPerson) waiters.forEach(w => { if (w.raw > 0 && w.raw < minVal) { minVal = w.raw; luckyPerson = w; } });
-        if (luckyPerson) { luckyPerson.final += leftoverCents; luckyPerson.isLucky = true; } else kitchenFinal += leftoverCents;
+        const totalLeftover = Math.max(0, Math.round((totalTip - sumFloored) * 100) / 100);
+        const wholeEuros = Math.max(0, Math.floor(totalLeftover + 1e-9));
+        const subEuroCents = Math.round((totalLeftover - wholeEuros) * 100) / 100;
+
+        const roundingPool = [
+            { target: kitchenSlot, rem: kitchenSlot.rem, priority: 1, isKitchen: true, idx: 0 }
+        ];
+        waiters.forEach((w, idx) => {
+            if (w.raw > 0) roundingPool.push({ target: w, rem: w._rem, priority: 0, isKitchen: false, idx: 100 + idx });
+        });
+        floatAssts.forEach((a, idx) => {
+            if (a.raw > 0) roundingPool.push({ target: a, rem: a._rem, priority: 2, isKitchen: false, idx: 200 + idx });
+        });
+
+        const sortedWhole = [...roundingPool].sort((a, b) =>
+            (Math.round((b.rem - a.rem) * 1e6)) || (a.priority - b.priority) || (a.idx - b.idx)
+        );
+        for (let i = 0; i < wholeEuros; i++) {
+            const slot = sortedWhole[i % sortedWhole.length];
+            slot.target.final += 1;
+            slot.rem -= 1;
+        }
+
+        // Остаток меньше 1 евро (центы от налога на карту) отдаём любому не-официанту
+        // (Palīgi Fiksētie / Palīgi Coefficient / Hostess) с минимальными чаевыми.
+        // Если помощников на смене нет — официанту с минимальными чаевыми.
+        if (subEuroCents > 0) {
+            const nonWaiters = [...fixedAssts, ...floatAssts].filter(p => p.raw > 0);
+            const activeWaiters = waiters.filter(w => w.raw > 0);
+            const centsCandidates = nonWaiters.length > 0
+                ? nonWaiters
+                : (activeWaiters.length > 0 ? activeWaiters : [kitchenSlot]);
+
+            let luckyTarget = centsCandidates[0];
+            for (let i = 1; i < centsCandidates.length; i++) {
+                const cand = centsCandidates[i];
+                if (cand.final < luckyTarget.final || (cand.final === luckyTarget.final && cand.raw < luckyTarget.raw)) {
+                    luckyTarget = cand;
+                }
+            }
+            luckyTarget.final = Math.round((luckyTarget.final + subEuroCents) * 100) / 100;
+            luckyTarget.isLucky = true;
+        }
+
+        const kitchenFinal = kitchenSlot.final;
 
         let poolCash = tipCash; let poolCard = tipCardClean; 
 
@@ -2254,13 +2989,15 @@
             if (pref === 'cash') { cashGiven = Math.min(amount, poolCash); cardGiven = amount - cashGiven; } 
             else if (pref === 'card') { cardGiven = Math.min(amount, poolCard); cashGiven = amount - cardGiven; } 
             else { cashGiven = Math.min(amount, poolCash); cardGiven = amount - cashGiven; }
-            cashGiven = Math.round(cashGiven * 100) / 100; cardGiven = Math.round(cardGiven * 100) / 100;
-            poolCash -= cashGiven; poolCard -= cardGiven;
+            cashGiven = Math.max(0, Math.round(cashGiven * 100) / 100);
+            cardGiven = Math.max(0, Math.round(cardGiven * 100) / 100);
+            poolCash = Math.max(0, Math.round((poolCash - cashGiven) * 100) / 100);
+            poolCard = Math.max(0, Math.round((poolCard - cardGiven) * 100) / 100);
             const cardDirty = cardGiven > 0 ? Math.round((cardGiven / taxFactor) * 100) / 100 : 0;
             return { total: amount, cash: cashGiven, card: cardGiven, cardDirty: cardDirty };
         }
 
-        const allRecipients = []; const kitchenData = { final: kitchenFinal, pref: kitchenPref, isLucky: false };
+        const allRecipients = []; const kitchenData = { final: kitchenFinal, pref: kitchenPref, isLucky: kitchenSlot.isLucky };
         allRecipients.push(kitchenData); fixedAssts.forEach(a => allRecipients.push(a)); floatAssts.forEach(a => allRecipients.push(a));
         waiters.forEach(w => { if (w.final > 0 || w.isLucky) allRecipients.push(w); });
 
@@ -2329,19 +3066,19 @@
                 ${urockedHeaderBadge}
             </div>
             <div class="split-display receipt-cascade" ${nextDelay()}>
-                <div class="split-box split-kitchen">VIRTUVE (20%)<span>${renderPayoutHTML(kitchenData.alloc, false)}</span></div>
+                <div class="split-box split-kitchen">VIRTUVE (20%)<span>${renderPayoutHTML(kitchenData.alloc, kitchenData.isLucky)}</span></div>
                 <div class="split-box split-hall">ZĀLE (80%)<span><span data-countup="${hallActualTotal.toFixed(2)}" style="display:inline;margin:0;">${hallActualTotal.toFixed(2)}</span>${hallBaseNote}</span></div>
             </div>
             <hr style="border-color: rgba(255, 255, 255, 0.2); margin-bottom: 20px;">
         `;
 
         fixedAssts.forEach(a => { outputHtml += `<div class="result-row receipt-cascade" ${nextDelay()}><span>Palīgs (Fiksēts) #${a.id}:</span> ${renderPayoutHTML(a.alloc, a.isLucky)}</div>`; });
-        floatAssts.forEach(a => { outputHtml += `<div class="result-row receipt-cascade" ${nextDelay()}><span style="font-weight: 800; color: var(--champagne);">${a.nameLabel} <span style="font-weight: 600; color: #b5a495; font-size: 12px; display: block; margin-top: 3px;">[${a.hoursLabel} × ${a.coeff}]</span></span> ${renderPayoutHTML(a.alloc, a.isLucky)}</div>`; });
+        floatAssts.forEach(a => { outputHtml += `<div class="result-row receipt-cascade" ${nextDelay()}><span style="font-weight: 800; color: var(--champagne);">${escapeHtml(a.nameLabel)} <span style="font-weight: 600; color: #b5a495; font-size: 12px; display: block; margin-top: 3px;">[${a.hoursLabel} × ${a.coeff}]</span></span> ${renderPayoutHTML(a.alloc, a.isLucky)}</div>`; });
         if (fixedAssts.length > 0 || floatAssts.length > 0) outputHtml += '<hr style="border-color: rgba(255, 255, 255, 0.2); border-style: solid; margin: 20px 0;">';
 
         waiters.forEach(w => {
             if (w.final > 0 || w.isLucky) {
-                outputHtml += `<div class="result-row receipt-cascade" ${nextDelay()}><span style="font-weight: 800; color: #fff;">${w.nameLabel} <span style="font-weight: 600; color: #b5a495; font-size: 12px; display: block; margin-top: 3px;">[${w.hoursLabel} × ${w.shiftWeight}]</span></span> ${renderPayoutHTML(w.alloc, w.isLucky)}</div>`;
+                outputHtml += `<div class="result-row receipt-cascade" ${nextDelay()}><span style="font-weight: 800; color: #fff;">${escapeHtml(w.nameLabel)} <span style="font-weight: 600; color: #b5a495; font-size: 12px; display: block; margin-top: 3px;">[${w.hoursLabel} × ${w.shiftWeight}]</span></span> ${renderPayoutHTML(w.alloc, w.isLucky)}</div>`;
             }
         });
 
@@ -2429,6 +3166,7 @@
         map: {
             intro: document.getElementById('layer-intro'),
             menu: document.getElementById('layer-menu'),
+            staff: document.getElementById('layer-staff'),
             work: document.getElementById('layer-work'),
             play: document.getElementById('layer-play')
         },
@@ -2461,6 +3199,8 @@
             document.querySelectorAll('.custom-select.open').forEach(s => s.classList.remove('open'));
             if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
             if (prev === 'work' && target !== 'work') disarmResetBtn();
+            if (prev === 'staff' && target !== 'staff' && typeof StaffManager !== 'undefined') StaffManager.onLeave();
+            if (target === 'staff' && typeof StaffManager !== 'undefined') StaffManager.render();
 
             if (prev === 'play' && target !== 'play' && typeof this.hooks.onLeavePlay === 'function') {
                 this.hooks.onLeavePlay();
@@ -2572,13 +3312,18 @@
     // Поддержка клавиш «Назад» (Escape / аппаратные кнопки BrowserBack и GoBack)
     document.addEventListener('keydown', (e) => {
         if (e.key === 'BrowserBack' || e.key === 'GoBack') {
-            if (AppLayers.current === 'work' || AppLayers.current === 'play') {
+            if (AppLayers.current === 'work' || AppLayers.current === 'play' || AppLayers.current === 'staff') {
                 e.preventDefault();
                 AppLayers.back();
             }
             return;
         }
         if (e.key === 'Escape') {
+            const openGameModals = document.querySelectorAll('#layer-play .pa-board-modal.open');
+            if (openGameModals.length > 0) {
+                openGameModals.forEach(m => m.classList.remove('open'));
+                return;
+            }
             const openSelects = document.querySelectorAll('.custom-select.open');
             if (openSelects.length > 0) {
                 openSelects.forEach(s => s.classList.remove('open'));
@@ -2589,7 +3334,7 @@
                 document.activeElement.blur();
                 return;
             }
-            if (AppLayers.current === 'work' || AppLayers.current === 'play') {
+            if (AppLayers.current === 'work' || AppLayers.current === 'play' || AppLayers.current === 'staff') {
                 e.preventDefault();
                 AppLayers.back();
             }
@@ -2599,9 +3344,256 @@
     FX.syncToggleUI();
     document.getElementById('btn-sound-toggle').addEventListener('click', () => FX.toggleSound());
     document.getElementById('btn-menu-start').addEventListener('click', () => { FX.tap(); AppLayers.go('work'); });
+    document.getElementById('btn-menu-staff').addEventListener('click', () => { FX.tap(); AppLayers.go('staff'); });
     document.getElementById('btn-menu-play').addEventListener('click', () => { FX.tap(); AppLayers.go('play'); });
+    document.getElementById('btn-staff-back').addEventListener('click', () => { FX.tap(); AppLayers.back(); });
     document.getElementById('btn-work-back').addEventListener('click', () => { FX.tap(); AppLayers.back(); });
     document.getElementById('btn-play-back').addEventListener('click', () => { FX.tap(); AppLayers.back(); });
+
+    // --- КОНТРОЛЛЕР РЕДАКТОРА СОТРУДНИКОВ (DARBINIEKI) ---
+    const StaffManager = (() => {
+        let activeTab = 'waiters'; // 'waiters' | 'assists'
+        let editingId = null;
+        let resetArmed = false;
+        let resetTimer = null;
+
+        const tabWaitersBtn = document.getElementById('staff-tab-waiters');
+        const tabAssistsBtn = document.getElementById('staff-tab-assists');
+        const newNameInput = document.getElementById('staff-new-name');
+        const newCoeffInput = document.getElementById('staff-new-coeff');
+        const addBtn = document.getElementById('btn-staff-add');
+        const listEl = document.getElementById('staff-list-container');
+        const resetBtn = document.getElementById('btn-staff-reset');
+        const RESET_LABEL = 'Atjaunot sākotnējo sarakstu';
+
+        function disarmReset() {
+            resetArmed = false;
+            clearInterval(resetTimer);
+            resetTimer = null;
+            if (resetBtn) {
+                resetBtn.classList.remove('armed');
+                resetBtn.textContent = RESET_LABEL;
+            }
+        }
+
+        function syncShiftAfterStaffChange() {
+            const validW = new Set(NAMES_LIST.map(n => n.id));
+            const validA = new Set(ASSIST_NAMES_LIST.map(n => n.id));
+            let changed = false;
+            state.waiters.forEach(w => {
+                if (w.nameId !== 'none' && !validW.has(w.nameId)) {
+                    w.nameId = 'none';
+                    changed = true;
+                }
+            });
+            state.assistFloat.forEach(a => {
+                if (a.nameId !== 'none' && !validA.has(a.nameId)) {
+                    a.nameId = 'none';
+                    changed = true;
+                }
+            });
+            if (changed) saveState();
+            hydrateDOMFromState();
+        }
+
+        function setTab(tab) {
+            activeTab = tab;
+            editingId = null;
+            disarmReset();
+            tabWaitersBtn.classList.toggle('active', tab === 'waiters');
+            tabAssistsBtn.classList.toggle('active', tab === 'assists');
+            newNameInput.placeholder = tab === 'waiters' ? 'Jauns viesmīlis...' : 'Jauns palīgs...';
+            newCoeffInput.style.display = tab === 'assists' ? 'block' : 'none';
+            render();
+        }
+
+        function render() {
+            const arr = activeTab === 'waiters' ? NAMES_LIST : ASSIST_NAMES_LIST;
+            if (arr.length === 0) {
+                listEl.innerHTML = '<div class="staff-empty">Saraksts ir tukšs</div>';
+                return;
+            }
+            let html = '';
+            arr.forEach((item, idx) => {
+                if (editingId === item.id) {
+                    const coeffInputHtml = activeTab === 'assists'
+                        ? `<input type="number" class="staff-edit-coeff" id="staff-edit-coeff" min="0.1" max="5" step="0.1" value="${item.defaultCoeff}">`
+                        : '';
+                    html += `
+                        <div class="staff-row" data-staff-id="${escapeHtml(item.id)}">
+                            <span class="staff-row-num">#${idx + 1}</span>
+                            <div class="staff-row-main">
+                                <input type="text" id="staff-edit-name" maxlength="32" value="${escapeHtml(item.name)}">
+                                ${coeffInputHtml}
+                            </div>
+                            <button type="button" class="staff-icon-btn save" data-staff-action="save" aria-label="Save">✓</button>
+                            <button type="button" class="staff-icon-btn" data-staff-action="cancel" aria-label="Cancel">✕</button>
+                        </div>`;
+                } else {
+                    const coeffBadge = activeTab === 'assists'
+                        ? `<span class="staff-row-coeff-badge">×${item.defaultCoeff}</span>`
+                        : '';
+                    html += `
+                        <div class="staff-row" data-staff-id="${escapeHtml(item.id)}">
+                            <span class="staff-row-num">#${idx + 1}</span>
+                            <div class="staff-row-main">
+                                <span class="staff-row-name">${escapeHtml(item.name)}</span>
+                                ${coeffBadge}
+                            </div>
+                            <button type="button" class="staff-icon-btn" data-staff-action="edit" aria-label="Edit">✎</button>
+                            <button type="button" class="staff-icon-btn del" data-staff-action="delete" aria-label="Delete">🗑️</button>
+                        </div>`;
+                }
+            });
+            listEl.innerHTML = html;
+            if (editingId) {
+                const inp = document.getElementById('staff-edit-name');
+                if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+            }
+        }
+
+        function addItem() {
+            const name = newNameInput.value.trim();
+            if (!name) {
+                FX.error();
+                showToast('Ievadiet vārdu');
+                return;
+            }
+            const arr = activeTab === 'waiters' ? NAMES_LIST : ASSIST_NAMES_LIST;
+            if (arr.some(x => x.name.toLowerCase() === name.toLowerCase())) {
+                FX.error();
+                showToast('Šāds vārds jau eksistē');
+                return;
+            }
+            const idPrefix = activeTab === 'waiters' ? 'u_c_' : 'a_c_';
+            const newId = idPrefix + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
+            if (activeTab === 'waiters') {
+                NAMES_LIST.push({ id: newId, name });
+            } else {
+                let c = parseFloat(String(newCoeffInput.value || '0.5').replace(',', '.'));
+                if (isNaN(c) || c <= 0) c = 0.5;
+                ASSIST_NAMES_LIST.push({ id: newId, name, defaultCoeff: Math.round(c * 100) / 100 });
+            }
+            newNameInput.value = '';
+            saveStaffLists();
+            syncShiftAfterStaffChange();
+            render();
+            FX.success();
+            showToast('Pievienots ✓');
+        }
+
+        function saveEdit(id) {
+            const nameInp = document.getElementById('staff-edit-name');
+            if (!nameInp) return;
+            const newName = nameInp.value.trim();
+            if (!newName) {
+                FX.error();
+                showToast('Vārds nevar būt tukšs');
+                return;
+            }
+            const arr = activeTab === 'waiters' ? NAMES_LIST : ASSIST_NAMES_LIST;
+            if (arr.some(x => x.id !== id && x.name.toLowerCase() === newName.toLowerCase())) {
+                FX.error();
+                showToast('Šāds vārds jau eksistē');
+                return;
+            }
+            const target = arr.find(x => x.id === id);
+            if (!target) return;
+            target.name = newName;
+            if (activeTab === 'assists') {
+                const coeffInp = document.getElementById('staff-edit-coeff');
+                let c = parseFloat(String((coeffInp && coeffInp.value) || target.defaultCoeff).replace(',', '.'));
+                if (isNaN(c) || c <= 0) c = 0.5;
+                target.defaultCoeff = Math.round(c * 100) / 100;
+            }
+            editingId = null;
+            saveStaffLists();
+            syncShiftAfterStaffChange();
+            render();
+            FX.success();
+            showToast('Saglabāts ✓');
+        }
+
+        function deleteItem(id) {
+            if (activeTab === 'waiters') {
+                NAMES_LIST = NAMES_LIST.filter(x => x.id !== id);
+            } else {
+                ASSIST_NAMES_LIST = ASSIST_NAMES_LIST.filter(x => x.id !== id);
+            }
+            if (editingId === id) editingId = null;
+            saveStaffLists();
+            syncShiftAfterStaffChange();
+            render();
+            FX.tap();
+            showToast('Dzēsts ✓');
+        }
+
+        function handleReset() {
+            if (!resetArmed) {
+                resetArmed = true;
+                let sec = 3;
+                FX.tap();
+                resetBtn.classList.add('armed');
+                resetBtn.textContent = `Tiešām atjaunot? (${sec}s)`;
+                clearInterval(resetTimer);
+                resetTimer = setInterval(() => {
+                    sec--;
+                    if (sec <= 0) disarmReset();
+                    else resetBtn.textContent = `Tiešām atjaunot? (${sec}s)`;
+                }, 1000);
+                return;
+            }
+            disarmReset();
+            editingId = null;
+            localStorage.removeItem(STAFF_STORAGE_KEY);
+            NAMES_LIST = DEFAULT_NAMES_LIST.map(x => ({ ...x }));
+            ASSIST_NAMES_LIST = DEFAULT_ASSIST_NAMES_LIST.map(x => ({ ...x }));
+            syncShiftAfterStaffChange();
+            render();
+            FX.success();
+            showToast('Saraksts atjaunots ✓');
+        }
+
+        tabWaitersBtn.addEventListener('click', () => { FX.tap(); setTab('waiters'); });
+        tabAssistsBtn.addEventListener('click', () => { FX.tap(); setTab('assists'); });
+        addBtn.addEventListener('click', addItem);
+        newNameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') addItem(); });
+        resetBtn.addEventListener('click', handleReset);
+
+        listEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-staff-action]');
+            if (!btn) return;
+            const row = btn.closest('.staff-row');
+            if (!row) return;
+            const id = row.dataset.staffId;
+            const action = btn.dataset.staffAction;
+            if (action === 'edit') {
+                FX.tap();
+                editingId = id;
+                render();
+            } else if (action === 'cancel') {
+                FX.tap();
+                editingId = null;
+                render();
+            } else if (action === 'save') {
+                saveEdit(id);
+            } else if (action === 'delete') {
+                deleteItem(id);
+            }
+        });
+
+        listEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && editingId) saveEdit(editingId);
+        });
+
+        return {
+            render,
+            onLeave() {
+                editingId = null;
+                disarmReset();
+            }
+        };
+    })();
 
     // --- КОНТРОЛЛЕР ЗАСТАВКИ (ВАРИАНТ B: МОНЕТА) ---
     const IntroController = {
@@ -2687,7 +3679,7 @@
         IntroController.finish(true);
     });
 
-    // --- ИЗОЛИРОВАННЫЙ ИГРОВОЙ МОДУЛЬ (PENIS ADVENTURE v3) ---
+    // --- ИЗОЛИРОВАННЫЙ ИГРОВОЙ МОДУЛЬ (PENIS ADVENTURE v5) ---
     const PenisAdventureModule = (() => {
         const rootEl = document.getElementById('pa-root');
         const canvas = document.getElementById('pa-game');
@@ -2697,15 +3689,49 @@
         const introContentEl = document.getElementById('pa-intro-content');
 
         const scoreEl = document.getElementById('pa-score');
+        const distScoreEl = document.getElementById('pa-dist-score');
+        const eggCountEl = document.getElementById('pa-egg-count');
+        const eggScoreEl = document.getElementById('pa-egg-score');
+        const hudPlayerEl = document.getElementById('pa-hud-player');
+        const hudBestEl = document.getElementById('pa-hud-best');
         const hpFillEl = document.getElementById('pa-hp-fill');
+        const damageFlashEl = document.getElementById('pa-damage-flash');
         const startScreenEl = document.getElementById('pa-start-screen');
         const deathScreenEl = document.getElementById('pa-death-screen');
+        const deathScoreEl = document.getElementById('pa-death-score');
+        const deathBreakdownEl = document.getElementById('pa-death-breakdown');
+        const deathMetaEl = document.getElementById('pa-death-meta');
+        const newRecordBadgeEl = document.getElementById('pa-new-record-badge');
         const uiEl = document.getElementById('pa-ui');
         const controlsEl = document.getElementById('pa-controls');
         const startBtn = document.getElementById('pa-start-btn');
         const restartBtn = document.getElementById('pa-restart-btn');
 
+        const playerTriggerBtn = document.getElementById('pa-player-trigger');
+        const playerTriggerNameEl = document.getElementById('pa-player-trigger-name');
+        const pickerModalEl = document.getElementById('pa-picker-modal');
+        const pickerCloseBtn = document.getElementById('pa-picker-close');
+        const pickerListEl = document.getElementById('pa-picker-list');
+        const customNickInputEl = document.getElementById('pa-custom-nick-input');
+        const customNickSaveBtn = document.getElementById('pa-custom-nick-save');
+        const startRankEl = document.getElementById('pa-start-rank');
+        const startMyBestEl = document.getElementById('pa-start-my-best');
+        const startTopBestEl = document.getElementById('pa-start-top-best');
+
+        const boardModalEl = document.getElementById('pa-board-modal');
+        const boardListEl = document.getElementById('pa-board-list');
+        const boardCloseBtn = document.getElementById('pa-board-close');
+        const openBoardStartBtn = document.getElementById('pa-open-board-start');
+        const openBoardDeathBtn = document.getElementById('pa-open-board-death');
+        const tabRankingBtn = document.getElementById('pa-tab-ranking');
+        const tabMyRunsBtn = document.getElementById('pa-tab-myruns');
+
+        const GAME_BOARD_KEY = 'magicTipGameBoard_v1';
+
         const PHYSICS = {
+            START_X: 100,
+            PIXELS_PER_POINT: 5,        // +1 pt per 5 px right (~60 pts/sec), -1 pt per 5 px left
+            POINTS_PER_EGG: 5,          // +5 pts per shattered egg (~8 pts/sec max) -> run is ~7x more significant
             GRAVITY: 1800,
             PLAYER_SPEED: 300,
             JUMP_VELOCITY: -780,
@@ -2715,7 +3741,11 @@
             EGG_SPEED: 180,
             EGG_BOUNCE: -540,
             EGG_SPAWN_INTERVAL: 0.6,
-            KILLS_PER_PHRASE: 10
+            KILLS_PER_PHRASE: 10,
+            IDLE_ZONE_RADIUS_PX: 110,   // 220 px wide anti-camping zone (~4.2x character width)
+            IDLE_START_GRACE_SEC: 2.5,  // Comfortable start grace period
+            IDLE_GRACE_SEC: 1.8,        // Normal anti-camping grace period
+            IDLE_DRAIN_INTERVAL_SEC: 0.7
         };
 
         const PARALLAX = {
@@ -2725,13 +3755,30 @@
 
         const SKY_COLOR = '#87CEEB';
 
-        const phrases = [
+        const PHRASES_POOL = [
+            // Original Russian phrases (preserved verbatim)
             'Ах как же я хорош',
             'Не разбив яйца не сваришь холодец',
             'Как тебе такое, Курочка Ряба?',
             'Яички гасим по привычке',
             'Вышел кролик на крыльцо, почесать своё яйцо',
-            'Пасхальный кролик - католик'
+            'Пасхальный кролик - католик',
+            // English movie & pop-culture egg/balls quotes
+            'Hold onto your balls!',
+            'Great balls of fire!',
+            'You got balls, I like balls.',
+            'That takes brass balls!',
+            'Say hello to my little balls!',
+            'I love the smell of scrambled eggs in the morning!',
+            'No more Mr. Nice Egg!',
+            'May the eggs be ever in your favor!',
+            // Latvian folklore / Lieldienas sayings
+            'Oliņ boliņ, džimpiņ rimpiņ!',
+            'Sit olu pret olu, lai stiprākā uzvar!',
+            'Ola ripo pa kalniņu, kas to noķers?',
+            'Lieldienu zaķis šodien bez olām!',
+            'Kas par olām, tāds par spēku!',
+            'Divi gali, viens vidus — īsta ola!'
         ];
 
         let mounted = false;
@@ -2740,12 +3787,24 @@
 
         let player, eggs, bullets, particles, collisionFx, bulbs, clouds, backgroundObjects, speechBubble;
         let score = 0;
+        let distanceFloat = 0;
+        let distanceScore = 0;
+        let eggsKilled = 0;
+        let eggScore = 0;
         let cameraX = 0;
         let isGameOver = false;
         let gameActive = false;
         let eggSpawnTimer = 0;
         let killCounter = 0;
+        let phraseDeck = [];
         let phraseIndex = 0;
+
+        // Anti-idle camping state (220 px zone)
+        let idleAnchorX = PHYSICS.START_X;
+        let idleTime = 0;
+        let idleDrainAccum = 0;
+        let hasLeftStartZone = false;
+        let damageFlashTimer = null;
 
         let introTime = 0;
         let introStage2Triggered = false;
@@ -2756,8 +3815,258 @@
         let gainNode = null;
         let musicTimer = null;
 
+        let activeBoardTab = 'ranking';
+
         const keys = { left: false, right: false };
         const touch = { left: false, right: false };
+        const flashTimers = {};
+
+        function buildShuffledPhrases() {
+            const arr = PHRASES_POOL.slice();
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+            }
+            return arr;
+        }
+
+        function triggerDamageFlash() {
+            if (!damageFlashEl) return;
+            damageFlashEl.classList.add('active');
+            clearTimeout(damageFlashTimer);
+            damageFlashTimer = setTimeout(() => damageFlashEl.classList.remove('active'), 160);
+        }
+
+        // --- Leaderboard & Pinned Player Storage ---
+        function loadBoard() {
+            try {
+                const raw = localStorage.getItem(GAME_BOARD_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        return {
+                            pinnedPlayer: typeof parsed.pinnedPlayer === 'string' ? parsed.pinnedPlayer : '',
+                            players: (parsed.players && typeof parsed.players === 'object') ? parsed.players : {}
+                        };
+                    }
+                }
+            } catch (e) {}
+            return { pinnedPlayer: '', players: {} };
+        }
+
+        function saveBoard(board) {
+            try { localStorage.setItem(GAME_BOARD_KEY, JSON.stringify(board)); } catch (e) {}
+        }
+
+        function getPinnedName(board) {
+            if (board.pinnedPlayer && board.pinnedPlayer.trim()) return board.pinnedPlayer.trim();
+            if (NAMES_LIST.length > 0) return NAMES_LIST[0].name;
+            return 'Guest';
+        }
+
+        function getCandidatePlayers(board, pinned) {
+            const nameSet = new Set();
+            NAMES_LIST.forEach(n => nameSet.add(n.name));
+            ASSIST_NAMES_LIST.forEach(n => nameSet.add(n.name));
+            Object.keys(board.players).forEach(k => nameSet.add(k));
+            nameSet.add(pinned);
+            return Array.from(nameSet);
+        }
+
+        function getRankedPlayers(board) {
+            return Object.entries(board.players)
+                .map(([name, data]) => ({
+                    name,
+                    best: Number(data && data.best) || 0,
+                    games: Number(data && data.games) || 0,
+                    history: Array.isArray(data && data.history) ? data.history : []
+                }))
+                .sort((a, b) => (b.best - a.best) || (b.games - a.games) || a.name.localeCompare(b.name));
+        }
+
+        function formatRunTimestamp() {
+            const d = new Date();
+            const p = (n) => String(n).padStart(2, '0');
+            return `${p(d.getDate())}.${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`;
+        }
+
+        function recordRunScore(finalScore, finalDist, finalEggs) {
+            const board = loadBoard();
+            const name = getPinnedName(board);
+            board.pinnedPlayer = name;
+            if (!board.players[name]) {
+                board.players[name] = { best: 0, games: 0, history: [] };
+            }
+            const entry = board.players[name];
+            const prevBest = Number(entry.best) || 0;
+            const isNewBest = finalScore > prevBest && finalScore > 0;
+            if (finalScore > prevBest) entry.best = finalScore;
+            entry.games = (Number(entry.games) || 0) + 1;
+            if (!Array.isArray(entry.history)) entry.history = [];
+            entry.history.unshift({
+                score: finalScore,
+                dist: finalDist,
+                eggs: finalEggs,
+                date: formatRunTimestamp()
+            });
+            if (entry.history.length > 15) entry.history.length = 15;
+            saveBoard(board);
+
+            const ranked = getRankedPlayers(board);
+            const rankIdx = ranked.findIndex(r => r.name === name);
+            return {
+                name,
+                best: entry.best,
+                isNewBest,
+                rank: rankIdx >= 0 ? rankIdx + 1 : ranked.length,
+                totalPlayers: ranked.length
+            };
+        }
+
+        function refreshPlayerCard() {
+            const board = loadBoard();
+            const pinned = getPinnedName(board);
+            if (!board.pinnedPlayer) {
+                board.pinnedPlayer = pinned;
+                saveBoard(board);
+            }
+
+            playerTriggerNameEl.textContent = pinned;
+
+            const ranked = getRankedPlayers(board);
+            const myEntry = board.players[pinned];
+            const myBest = myEntry ? (Number(myEntry.best) || 0) : 0;
+            const topBest = ranked.length > 0 ? ranked[0].best : 0;
+            const myRankIdx = ranked.findIndex(r => r.name === pinned);
+
+            startMyBestEl.textContent = String(myBest);
+            startTopBestEl.textContent = String(topBest);
+            startRankEl.textContent = myRankIdx >= 0 ? `RANK: #${myRankIdx + 1} / ${ranked.length}` : 'RANK: —';
+
+            hudPlayerEl.textContent = pinned;
+            hudBestEl.textContent = String(myBest);
+        }
+
+        function renderPlayerPickerModal() {
+            const board = loadBoard();
+            const pinned = getPinnedName(board);
+            const candidates = getCandidatePlayers(board, pinned);
+            pickerListEl.innerHTML = candidates.map((name) => {
+                const isSel = name === pinned;
+                return `
+                    <button type="button" class="pa-picker-item ${isSel ? 'selected' : ''}" data-pick-name="${escapeHtml(name)}">
+                        <span>${escapeHtml(name)}</span>
+                        <span class="pa-picker-check">${isSel ? '✓' : ''}</span>
+                    </button>`;
+            }).join('');
+        }
+
+        function openPlayerPicker() {
+            FX.tap();
+            customNickInputEl.value = '';
+            renderPlayerPickerModal();
+            pickerModalEl.classList.add('open');
+        }
+
+        function closePlayerPicker() {
+            pickerModalEl.classList.remove('open');
+        }
+
+        function pinPlayerName(name) {
+            const clean = String(name || '').trim();
+            if (!clean) {
+                FX.error();
+                return;
+            }
+            const board = loadBoard();
+            board.pinnedPlayer = clean;
+            saveBoard(board);
+            refreshPlayerCard();
+            closePlayerPicker();
+            FX.success();
+            showToast(`Pinned: ${clean}`);
+        }
+
+        function renderLeaderboardModal() {
+            const board = loadBoard();
+            const pinned = getPinnedName(board);
+            tabRankingBtn.classList.toggle('active', activeBoardTab === 'ranking');
+            tabMyRunsBtn.classList.toggle('active', activeBoardTab === 'myruns');
+
+            if (activeBoardTab === 'ranking') {
+                const ranked = getRankedPlayers(board);
+                if (ranked.length === 0) {
+                    boardListEl.innerHTML = '<div class="staff-empty">No scores yet. Start a run!</div>';
+                    return;
+                }
+                const medals = ['🥇', '🥈', '🥉'];
+                boardListEl.innerHTML = ranked.map((r, i) => {
+                    const rankLabel = i < 3 ? medals[i] : `#${i + 1}`;
+                    const isMe = r.name === pinned ? 'me' : '';
+                    return `
+                        <div class="pa-board-row ${isMe}">
+                            <span class="pa-board-rank">${rankLabel}</span>
+                            <div class="pa-board-name">
+                                ${escapeHtml(r.name)}
+                                <div class="pa-board-sub">${r.games} run${r.games === 1 ? '' : 's'}</div>
+                            </div>
+                            <span class="pa-board-score">${r.best}</span>
+                        </div>`;
+                }).join('');
+            } else {
+                const myEntry = board.players[pinned];
+                const history = (myEntry && Array.isArray(myEntry.history)) ? myEntry.history : [];
+                if (history.length === 0) {
+                    boardListEl.innerHTML = `<div class="staff-empty">No runs yet for ${escapeHtml(pinned)}.</div>`;
+                    return;
+                }
+                const best = Number(myEntry.best) || 0;
+                boardListEl.innerHTML = history.map((run, i) => {
+                    const isBest = run.score === best && best > 0;
+                    const breakdown = (typeof run.dist === 'number' && typeof run.eggs === 'number')
+                        ? ` · 🏃 ${run.dist} · 🥚 ${run.eggs}`
+                        : '';
+                    return `
+                        <div class="pa-board-row ${isBest ? 'me' : ''}">
+                            <span class="pa-board-rank">#${i + 1}</span>
+                            <div class="pa-board-name">
+                                ${escapeHtml(run.date || '')}${isBest ? ' 🏆' : ''}
+                                <div class="pa-board-sub">${isBest ? 'Best run' : 'Run'}${breakdown}</div>
+                            </div>
+                            <span class="pa-board-score">${run.score}</span>
+                        </div>`;
+                }).join('');
+            }
+        }
+
+        function openLeaderboard(tab = 'ranking') {
+            FX.tap();
+            activeBoardTab = tab;
+            renderLeaderboardModal();
+            boardModalEl.classList.add('open');
+        }
+
+        function closeLeaderboard() {
+            boardModalEl.classList.remove('open');
+        }
+
+        playerTriggerBtn.addEventListener('click', openPlayerPicker);
+        pickerCloseBtn.addEventListener('click', () => { FX.tap(); closePlayerPicker(); });
+        pickerModalEl.addEventListener('click', (e) => { if (e.target === pickerModalEl) closePlayerPicker(); });
+        pickerListEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-pick-name]');
+            if (!btn) return;
+            pinPlayerName(btn.dataset.pickName);
+        });
+        customNickSaveBtn.addEventListener('click', () => pinPlayerName(customNickInputEl.value));
+        customNickInputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') pinPlayerName(customNickInputEl.value); });
+
+        openBoardStartBtn.addEventListener('click', () => openLeaderboard('ranking'));
+        openBoardDeathBtn.addEventListener('click', () => openLeaderboard('ranking'));
+        boardCloseBtn.addEventListener('click', () => { FX.tap(); closeLeaderboard(); });
+        boardModalEl.addEventListener('click', (e) => { if (e.target === boardModalEl) closeLeaderboard(); });
+        tabRankingBtn.addEventListener('click', () => { FX.tap(); activeBoardTab = 'ranking'; renderLeaderboardModal(); });
+        tabMyRunsBtn.addEventListener('click', () => { FX.tap(); activeBoardTab = 'myruns'; renderLeaderboardModal(); });
 
         function resizeCanvases() {
             const w = rootEl.clientWidth || window.innerWidth;
@@ -2784,13 +4093,13 @@
 
             targetCtx.fillStyle = '#ffafaf';
 
-            // Яички
+            // Balls
             targetCtx.beginPath();
             targetCtx.arc(-12, -5, 14, 0, Math.PI * 2);
             targetCtx.arc(12, -5, 14, 0, Math.PI * 2);
             targetCtx.fill();
 
-            // Ствол
+            // Shaft
             targetCtx.beginPath();
             if (typeof targetCtx.roundRect === 'function') {
                 targetCtx.roundRect(-10, -50, 20, 50, 8);
@@ -2799,7 +4108,7 @@
             }
             targetCtx.fill();
 
-            // Головка
+            // Head
             targetCtx.save();
             targetCtx.translate(0, -50);
             targetCtx.rotate(0.4);
@@ -2930,15 +4239,51 @@
         function resetInput() {
             keys.left = keys.right = false;
             touch.left = touch.right = false;
+            ['pa-lBtn', 'pa-rBtn', 'pa-jBtn', 'pa-sBtn'].forEach(id => {
+                clearTimeout(flashTimers[id]);
+                const el = document.getElementById(id);
+                if (el) el.classList.remove('pressed');
+            });
+        }
+
+        function syncScoreHUD() {
+            distanceScore = Math.max(0, Math.floor(distanceFloat));
+            eggScore = eggsKilled * PHYSICS.POINTS_PER_EGG;
+            score = distanceScore + eggScore;
+            scoreEl.textContent = String(score);
+            distScoreEl.textContent = String(distanceScore);
+            eggCountEl.textContent = String(eggsKilled);
+            eggScoreEl.textContent = String(eggScore);
+        }
+
+        function triggerGameOver() {
+            if (isGameOver) return;
+            isGameOver = true;
+            resetInput();
+            uiEl.classList.remove('idle-warning');
+            if (damageFlashEl) damageFlashEl.classList.remove('active');
+            stop8bitMusic();
+            FX.error();
+
+            const result = recordRunScore(score, distanceScore, eggsKilled);
+            deathScoreEl.textContent = String(score);
+            deathBreakdownEl.textContent = `🏃 Run: ${distanceScore} · 🥚 Eggs: ${eggsKilled} (+${eggScore})`;
+            deathMetaEl.textContent = `${result.name} · BEST: ${result.best} · RANK #${result.rank} / ${result.totalPlayers}`;
+            newRecordBadgeEl.classList.toggle('visible', result.isNewBest);
+            hudBestEl.textContent = String(result.best);
+            deathScreenEl.style.display = 'flex';
         }
 
         function startGame() {
             if (!mounted) return;
+            closeLeaderboard();
+            closePlayerPicker();
             resetInput();
             introRunning = false;
             resizeCanvases();
+            refreshPlayerCard();
 
-            player = { x: 100, y: getTerrainY(100) - 80, vx: 0, vy: 0, hp: 10, maxHp: 10, grounded: false };
+            player = { x: PHYSICS.START_X, y: getTerrainY(PHYSICS.START_X) - 80, vx: 0, vy: 0, hp: 10, maxHp: 10, grounded: false };
             eggs = [];
             bullets = [];
             particles = [];
@@ -2949,11 +4294,23 @@
             speechBubble = { text: '', alpha: 0, timer: 0, age: 0 };
 
             score = 0;
+            distanceFloat = 0;
+            distanceScore = 0;
+            eggsKilled = 0;
+            eggScore = 0;
             cameraX = 0;
             isGameOver = false;
             eggSpawnTimer = 0;
             killCounter = 0;
+            phraseDeck = buildShuffledPhrases();
             phraseIndex = 0;
+
+            idleAnchorX = player.x;
+            idleTime = 0;
+            idleDrainAccum = 0;
+            hasLeftStartZone = false;
+            uiEl.classList.remove('idle-warning');
+            if (damageFlashEl) damageFlashEl.classList.remove('active');
 
             for (let i = 0; i < 25; i++) {
                 clouds.push({
@@ -2977,7 +4334,7 @@
                 });
             }
 
-            scoreEl.textContent = '0';
+            syncScoreHUD();
             hpFillEl.style.width = '100%';
             startScreenEl.style.display = 'none';
             deathScreenEl.style.display = 'none';
@@ -3115,10 +4472,14 @@
         function bindTouchButton(id, action) {
             const el = document.getElementById(id);
             if (!el) return;
+            const isTapAction = (action === 'jump' || action === 'shoot');
 
             el.addEventListener('pointerdown', (e) => {
                 e.preventDefault();
                 try { el.setPointerCapture(e.pointerId); } catch (_) {}
+                clearTimeout(flashTimers[id]);
+                el.classList.add('pressed');
+                FX.vibrate(24);
                 if (action === 'jump') jump();
                 else if (action === 'shoot') shoot();
                 else touch[action] = true;
@@ -3128,6 +4489,10 @@
                 e.preventDefault();
                 if (action === 'left' || action === 'right') {
                     touch[action] = false;
+                    el.classList.remove('pressed');
+                } else if (isTapAction) {
+                    clearTimeout(flashTimers[id]);
+                    flashTimers[id] = setTimeout(() => el.classList.remove('pressed'), 95);
                 }
             };
 
@@ -3146,6 +4511,9 @@
 
         function onKeyDown(e) {
             if (!mounted) return;
+            const tag = document.activeElement ? document.activeElement.tagName : '';
+            if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+
             if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'Space'].includes(e.code)) {
                 e.preventDefault();
             }
@@ -3180,11 +4548,14 @@
         }
 
         function showPhrase() {
-            speechBubble.text = phrases[phraseIndex];
+            if (!phraseDeck.length || phraseIndex >= phraseDeck.length) {
+                phraseDeck = buildShuffledPhrases();
+                phraseIndex = 0;
+            }
+            speechBubble.text = phraseDeck[phraseIndex++];
             speechBubble.alpha = 1;
             speechBubble.timer = 5.0;
             speechBubble.age = 0;
-            phraseIndex = (phraseIndex + 1) % phrases.length;
         }
 
         function update(dt) {
@@ -3202,17 +4573,10 @@
                 if (Math.abs(player.vx) < 1) player.vx = 0;
             }
 
+            const prevX = player.x;
             player.vy += PHYSICS.GRAVITY * dt;
             player.x += player.vx * dt;
             player.y += player.vy * dt;
-
-            if (speechBubble.timer > 0) {
-                speechBubble.age += dt;
-                speechBubble.timer -= dt;
-                if (speechBubble.timer < 0.8) {
-                    speechBubble.alpha = Math.max(0, speechBubble.timer / 0.8);
-                }
-            }
 
             for (let i = 0; i < bulbs.length; i++) {
                 const b = bulbs[i];
@@ -3220,6 +4584,64 @@
                 if (Math.hypot(player.x - b.x, (player.y - 20) - (by - 20)) < 40) {
                     player.x = player.x < b.x ? b.x - 40 : b.x + 40;
                     player.vx = 0;
+                }
+            }
+
+            // Symmetric distance counter with ZERO hidden negative debt:
+            // +1 pt per 5 px right, -1 pt per 5 px left, clamped strictly at 0.
+            const dx = player.x - prevX;
+            if (dx !== 0) {
+                distanceFloat = Math.max(0, distanceFloat + dx / PHYSICS.PIXELS_PER_POINT);
+                syncScoreHUD();
+            }
+
+            // Wide anti-camping HP drain (220 px zone: ±110 px around anchor)
+            if (Math.abs(player.x - idleAnchorX) > PHYSICS.IDLE_ZONE_RADIUS_PX) {
+                idleAnchorX = player.x;
+                idleTime = 0;
+                idleDrainAccum = 0;
+                hasLeftStartZone = true;
+                uiEl.classList.remove('idle-warning');
+            } else {
+                idleTime += dt;
+                const graceLimit = hasLeftStartZone ? PHYSICS.IDLE_GRACE_SEC : PHYSICS.IDLE_START_GRACE_SEC;
+                if (idleTime >= graceLimit) {
+                    uiEl.classList.add('idle-warning');
+                    idleDrainAccum += dt;
+                    if (idleDrainAccum >= PHYSICS.IDLE_DRAIN_INTERVAL_SEC) {
+                        idleDrainAccum -= PHYSICS.IDLE_DRAIN_INTERVAL_SEC;
+                        player.hp = Math.max(0, player.hp - 1);
+                        FX.vibrate(45);
+                        triggerDamageFlash();
+                        hpFillEl.style.width = (player.hp / player.maxHp * 100) + '%';
+                        for (let k = 0; k < 6; k++) {
+                            particles.push({
+                                x: player.x,
+                                y: player.y - 30,
+                                vx: (Math.random() - 0.5) * 320,
+                                vy: -120 - Math.random() * 220,
+                                size: 3,
+                                shape: 'circle',
+                                gravity: 450,
+                                life: 0.9,
+                                decay: 2.0,
+                                c: '#ff4444',
+                                dead: false
+                            });
+                        }
+                        if (player.hp <= 0) {
+                            triggerGameOver();
+                            return;
+                        }
+                    }
+                }
+            }
+
+            if (speechBubble.timer > 0) {
+                speechBubble.age += dt;
+                speechBubble.timer -= dt;
+                if (speechBubble.timer < 0.8) {
+                    speechBubble.alpha = Math.max(0, speechBubble.timer / 0.8);
                 }
             }
 
@@ -3298,9 +4720,9 @@
                         spawnBulletPixelShatter(b.x, b.y);
                         spawnEggExplosion(egg.x, egg.y - 15);
 
-                        score += 10;
+                        eggsKilled++;
                         killCounter++;
-                        scoreEl.textContent = score;
+                        syncScoreHUD();
                         if (killCounter >= PHYSICS.KILLS_PER_PHRASE) {
                             killCounter = 0;
                             showPhrase();
@@ -3313,8 +4735,9 @@
 
                 if (Math.hypot(player.x - egg.x, (player.y - 25) - (egg.y - 15)) < 40) {
                     egg.dead = true;
-                    player.hp--;
-                    FX.vibrate(25);
+                    player.hp = Math.max(0, player.hp - 1);
+                    FX.vibrate([45, 30, 45]);
+                    triggerDamageFlash();
 
                     spawnGreyCollision((player.x + egg.x) * 0.5, (player.y - 25 + egg.y - 15) * 0.5, 42);
                     spawnEggExplosion(egg.x, egg.y - 15);
@@ -3334,14 +4757,10 @@
                             dead: false
                         });
                     }
-                    hpFillEl.style.width = (Math.max(0, player.hp) / player.maxHp * 100) + '%';
+                    hpFillEl.style.width = (player.hp / player.maxHp * 100) + '%';
 
                     if (player.hp <= 0) {
-                        isGameOver = true;
-                        resetInput();
-                        deathScreenEl.style.display = 'flex';
-                        stop8bitMusic();
-                        FX.error();
+                        triggerGameOver();
                         break;
                     }
                 }
@@ -3485,8 +4904,8 @@
             ctx.save();
             ctx.globalAlpha = bubble.alpha;
 
-            const screenMargin = 10;
-            const fontSize = canvas.width < 420 ? 14 : 16;
+            const screenMargin = 14;
+            const fontSize = canvas.width < 420 ? 13.5 : 15.5;
             const lineHeight = fontSize + 6;
             const padX = 12;
             const padY = 8;
@@ -3502,11 +4921,10 @@
 
             const screenLeft = cameraX + screenMargin;
             const screenRight = cameraX + canvas.width - screenMargin;
-            const maxBubbleWidth = Math.max(120, screenRight - screenLeft);
+            const maxBubbleWidth = Math.min(270, Math.max(120, screenRight - screenLeft));
 
             let preferredBx = tipX + 6;
-            let availableWidth = Math.max(maxBubbleWidth * 0.72, screenRight - preferredBx);
-            availableWidth = Math.min(availableWidth, maxBubbleWidth);
+            let availableWidth = Math.min(maxBubbleWidth, Math.max(maxBubbleWidth * 0.78, screenRight - preferredBx));
 
             const lines = wrapTextLines(bubble.text, availableWidth - padX * 2);
 
@@ -3528,7 +4946,7 @@
 
             const headTopY = playerY + head.cy - head.r;
             let by = headTopY - 20 - height;
-            if (by < 10) by = 10;
+            if (by < 14) by = 14;
 
             const cornerR = 11;
             const tailWidth = 14;
@@ -3540,7 +4958,7 @@
             const tailProgress = Math.min(1, bubble.age / 0.16);
             const bubbleProgress = Math.min(1, Math.max(0, (bubble.age - 0.14) / 0.26));
 
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
             ctx.strokeStyle = 'rgba(0, 0, 0, 0.9)';
             ctx.lineWidth = 2;
             ctx.lineJoin = 'round';
@@ -3599,7 +5017,7 @@
             ctx.fillStyle = SKY_COLOR;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // 1. Неподвижный слой (солнце — опущено чуть ниже кнопок BACK / Sound)
+            // 1. Static sun (shifted slightly below top-right HUD buttons)
             const sunX = canvas.width - 60;
             const sunY = 92;
             ctx.fillStyle = 'yellow';
@@ -3621,7 +5039,7 @@
 
             if (!gameActive) return;
 
-            // 2. Дальний параллакс-слой (облака)
+            // 2. Far parallax (clouds)
             for (let i = 0; i < clouds.length; i++) {
                 const c = clouds[i];
                 const screenX = c.x - cameraX * PARALLAX.CLOUDS;
@@ -3629,7 +5047,7 @@
                 drawFlowerCloud(screenX, c.y, c.s);
             }
 
-            // 3. Средний параллакс-слой (достопримечательности)
+            // 3. Mid parallax (landmarks)
             const horizonY = getTerrainBaseY();
             for (let i = 0; i < backgroundObjects.length; i++) {
                 const obj = backgroundObjects[i];
@@ -3647,7 +5065,7 @@
                 }
             }
 
-            // 4. Игровой мир (1:1 с камерой)
+            // 4. World layer
             ctx.save();
             ctx.translate(-cameraX, 0);
 
@@ -3760,6 +5178,9 @@
             mounted = true;
             document.body.classList.add('play-mode');
             FX.syncToggleUI();
+            refreshPlayerCard();
+            closeLeaderboard();
+            closePlayerPicker();
 
             stop8bitMusic();
             resetInput();
@@ -3772,6 +5193,8 @@
 
             introCanvas.classList.remove('blurred');
             introContentEl.classList.remove('visible');
+            uiEl.classList.remove('idle-warning');
+            if (damageFlashEl) damageFlashEl.classList.remove('active');
             startScreenEl.style.display = 'flex';
             deathScreenEl.style.display = 'none';
             uiEl.style.display = 'none';
@@ -3800,6 +5223,8 @@
                 cancelAnimationFrame(rafId);
                 rafId = null;
             }
+            closeLeaderboard();
+            closePlayerPicker();
             stop8bitMusic();
             resetInput();
             gameActive = false;
